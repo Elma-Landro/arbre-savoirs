@@ -1,0 +1,74 @@
+/* Le rêve de la barre, dès le réveil. */
+[data-scene="rêve"] .decor .art:last-child{animation:ouvrir .5s both}
+[data-scene="rêve"] .decor:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 54% 46%,transparent 44%,#fff5ce80 78%,#fff0c4 100%);box-shadow:inset 0 0 4cqw 2cqw #fff1be99}
+[data-scene="réveil"] .decor .art:last-child{animation:ouvrir .5s both}
+[data-scene="quai"] .thing.bateau:after{content:'';position:absolute;bottom:10%;left:0;width:99%;height:5%;border-radius:50%;background:#c9ffff8a;box-shadow:-1cqw 0 1cqw #faffea80,0 .6cqh .4cqh #0c7487a1;z-index:-1}
+[data-scene="quai"] .bateau.parti:after{width:128%;left:-30%}
+[data-scene="quai"] .thing.bateau{filter:drop-shadow(0 3px 1px #0e647895)}
+.barreDuBateau{z-index:5;touch-action:none;border-radius:50%;filter:drop-shadow(0 2px 3px #56270899)}
+.barreDuBateau:not(:disabled) svg{filter:drop-shadow(0 0 3px #ffec92) drop-shadow(0 0 6px #fff3a8)}
+.barreDuBateau:not(:disabled):before{content:'';position:absolute;width:82%;aspect-ratio:1;border:clamp(2px,.55cqw,6px) dashed #fffadb;border-radius:50%;animation:barreTour 12s linear infinite}
+@keyframes barreTour{to{rotate:1turn}}
+.virement .decor .art{animation:virer .95s both;transform-origin:50% 70%}
+@keyframes virer{0%,100%{rotate:0deg;scale:1}55%{scale:1.04;rotate:-2deg}}
+.thing.hublot,.thing.eclairMoka{border-radius:100%}
+.thing.hublot{height:54%;aspect-ratio:auto}
+.thing.hublot:enabled:before,.thing.eclairMoka:enabled:before{content:'';position:absolute;inset:0;border-radius:100%;border:clamp(2px,.45cqw,6px) solid #fff9b8;box-shadow:0 0 0 .45cqw #ffb72c,0 0 2.2cqw 1cqw #fff289aa,inset 0 0 1cqw #fff17b;animation:regarder 1.15s ease infinite alternate}
+@keyframes regarder{to{scale:1.09;filter:brightness(1.3)}}
+.approche .decor .art{transform-origin:86% 32%;animation:coupDoeil .61s cubic-bezier(.49,0,.7,.5) both}
+@keyframes coupDoeil{to{scale:3.1;filter:brightness(1.26)}}
+[data-scene="rive"] .decor .art{animation:arrivee 2.4s ease-out both}
+@keyframes arrivee{from{scale:1.09;translate:0 1.8%}to{scale:1;translate:0}}
+[data-scene="éclair"]{background:#053d48}
+[data-scene="éclair"]:before{background:radial-gradient(ellipse at 50% 60%,#088383,#082e44)}
+[data-scene="éclair"] .lecteur:before{display:none}
+[data-scene="éclair"] .plateau{border-color:#ffbc46;box-shadow:0 0 5cqw #fbbb5044}
+[data-scene="éclair"] .bande{border-bottom-color:#ffd771}
+.thing.eclairMoka{height:27%;aspect-ratio:auto}
+.eclairMoka span{position:absolute;inset:-20%;border-radius:50%;box-shadow:0 0 2cqw 2cqw #ffdb6755;opacity:0}
+.lumiere .eclairMoka span{animation:battement 1.65s both infinite ease-out}
+@keyframes battement{0%{scale:.5;opacity:0}30%{opacity:1}100%{scale:1.8;opacity:0}}
+.ouvreCarte .decor .art{transform-origin:51% 80%;animation:ouvrirTemps .52s ease-in both}
+@keyframes ouvrirTemps{to{scale:1.55;filter:brightness(1.45)}}
+.avecCarte .titrePlan{padding:0 12cqw}
+.avecCarte .titrePlan h1{max-width:62cqw}
+.railsCarte .arrivee svg{width:87%}
+.railsCarte .arrivee:first-of-type svg{border-radius:0}
+.railsCarte .etape{transition:filter .38s,opacity .38s}
+.railsCarte.recap .etape:not(.parcours){filter:saturate(.54);background:#fff2cf;border-color:#cfb895;box-shadow:0 .28cqw #b39c7c}
+.railsCarte.recap .etape:not(.parcours)>*{opacity:.54}
+.railsCarte.recap button{cursor:default;transform:none!important}
+.commandeTemps{position:absolute;left:5%;bottom:4%;width:35%;height:22%;display:grid;place-items:center;pointer-events:none}
+.destination{width:97%;height:100%;border:clamp(2px,.3cqw,5px) solid #f4b530;border-radius:100cqw;background:linear-gradient(#126d70,#0c4854);display:flex;align-items:center;justify-content:space-evenly;box-shadow:0 .45cqw #7b4222,0 .8cqw 1.2cqw #83350638;animation:ouvrir .28s ease-out}
+.destination>svg:first-child,.destination>.ico{width:min(27%,16cqh);border-radius:50%;background-color:#fff6d8;mix-blend-mode:normal}
+.destination .vers{width:15%;color:#fff3be}
+.validerTemps{width:min(33%,20cqh);pointer-events:auto;border-radius:100%;line-height:0}
+.validerTemps:disabled{opacity:.55;cursor:default}
+.validerTemps svg{width:100%;height:auto}
+.etape.memoire{outline:clamp(3px,.41cqw,6px) solid #116b70;outline-offset:clamp(1px,.43cqw,6px)}
+.souvenirs{position:absolute;inset:0;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse at 50% 50%,#157278,#052d3f);animation:ouvrir .2s ease-out both}
+.pellicule{position:relative;width:min(88cqw,148cqh);aspect-ratio:16/9;border:clamp(3px,.55cqw,8px) solid #ffe4a0;border-radius:3cqw;overflow:hidden;box-shadow:0 0 4cqw #ffbf5d77}
+.pellicule .art{animation:ouvrir .26s ease-out}
+.tourneTemps{position:absolute;width:min(16cqw,25cqh);bottom:3%;left:5%;filter:drop-shadow(0 0 8px #ffc14c)}
+.tourneTemps svg{width:100%;animation:remonterHeure 1.7s ease-in-out}
+@keyframes remonterHeure{to{rotate:-2turn}}
+@media(prefers-reduced-motion:no-preference){
+ .ecouteChoix :is(.maman,.montre){animation:inviteMaman .87s ease-in-out 4 alternate}
+ .validerTemps:enabled{animation:bipEclair .88s ease infinite alternate}
+ @keyframes bipEclair{to{scale:1.11;filter:drop-shadow(0 0 7px #ffce35)}}
+}
+@container game (max-aspect-ratio:9/10){
+ .avecCarte .titrePlan{padding:0 2cqw 0 36cqw}
+ .avecCarte .titrePlan h1{max-width:11em}
+ .commandeTemps{left:4%;width:41%;bottom:5%;height:17%}
+ .validerTemps{min-width:42px}
+ .tourneTemps{width:23cqw;bottom:19%}
+}
+@container game (max-width:450px){
+ #view:has(.jour)+#tools .round{width:clamp(33px,10vw,41px)}
+}
+@container game (max-height:590px) and (min-aspect-ratio:1/1){
+ .titrePlan h1{margin-left:9cqw}
+ .validerTemps{min-width:40px}
+ .commandeTemps{height:23%}
+}

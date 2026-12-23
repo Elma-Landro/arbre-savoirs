@@ -1,0 +1,76 @@
+# Moka et la famille Tonnerre
+
+Un jeu d’aventure en français pour les enfants qui ne lisent pas encore. Moka rêve de tenir la barre du bateau de l’école. Au réveil, il veut construire une tour jusqu’aux nuages. Et si une brique de plus changeait toute sa matinée ?
+
+![Moka et ses parents survolent le port](cover.webp)
+
+## Jouer hors ligne
+
+Télécharger le dossier complet, le décompresser, puis ouvrir [index.html](index.html) dans un navigateur récent. Appuyer sur **Jouer** pour lancer la narration. Le bouton casque répète la consigne. Les illustrations, les polices et les dialogues enregistrés accompagnent le jeu.
+
+Pour tester les modifications avec un serveur local, ouvrir un terminal dans ce dossier.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Ouvrir [le jeu dans le navigateur](http://127.0.0.1:8000/) et arrêter le serveur avec Ctrl+C. Aucune compilation à prévoir.
+
+## Les trois aventures
+
+- **La tour du matin** — commencer une tour en pyjama, décider quand s’habiller et préparer le petit déjeuner. Le moment choisi pour interrompre la construction détermine combien de briques on pourra ajouter après le repas et comment on ira à l’école.
+- **Papa et maman disent toujours non !** — jouer la déception de Moka, faire voler une plume et construire un phare avec des coussins.
+- **À toi la cape !** — devenir Papa Tonnerre ou Maman Rafale. Cette fois, c’est Moka qui refuse de prêter sa locomotive.
+
+### Les chemins du matin
+
+Choisir une brique en bas de l’écran et la faire glisser à l’endroit voulu sur le socle. On peut aussi toucher une brique, puis toucher l’endroit où la poser. La flèche ronde fait tourner la pièce sélectionnée. Les quatre premières briques permettent de découvrir le jeu.
+
+Maman arrive et demande à Moka de s’habiller. Dès que Maman a fait sa demande et que la tenue s’allume, toucher la tenue pour se préparer ou poser une nouvelle brique pour continuer à jouer. Si Moka poursuit sa construction, Maman lui indique l’heure sur sa montre. Le bateau s’éloigne à mesure que Moka ajoute des briques en pyjama.
+
+Après la traversée ou la marche, le médaillon de Moka s’illumine. Toucher son éclair ouvre la carte des chemins du matin. Le jeu raconte le trajet en orange avant d’ouvrir les autres possibilités.
+
+Toucher la roue, la voiture ou les empreintes pour entendre une autre histoire. On peut en écouter plusieurs. Pour rejouer, sélectionner un souvenir. La voix nomme ce moment et on peut encore changer d’avis. Seul l’éclair près du souvenir déclenche le retour.
+
+- **Soleil** — reprendre au réveil.
+- **Maman** — revenir à la première demande.
+- **Montre** — reprendre après une brique supplémentaire en pyjama, quand Maman prévient que le bateau va partir.
+
+En revenant à la demande de Maman ou à sa montre, on retrouve la tour et le tiroir de pièces du moment choisi. Si on s’était habillé tout de suite, choisir la montre permet d’essayer ce qui se serait passé avec une brique de plus, posée au milieu de la tour.
+
+### Après l’école
+
+Sur la carte, le bouton en forme de briques permet de retrouver la tour pour continuer à la construire librement. La flèche courbe sur la zone de construction enlève la dernière brique. Celle du tiroir fait pivoter la pièce sélectionnée. La flèche droite en haut de l’écran ramène à la carte. Le jeu libre prend une copie de la construction du matin pour laisser les souvenirs intacts.
+
+### Vérifier les trois matins
+
+Le temps passé à écouter, réfléchir ou apprendre un geste ne fait pas rater le bateau. Seules les briques posées en pyjama après la demande de Maman changent la suite de l’histoire.
+
+| Début de partie | Après le petit déjeuner | Trajet vers l’école |
+| --- | --- | --- |
+| S’habiller tout de suite | Six briques à ajouter à la tour, soit dix briques en tout | Moka tourne la barre du bateau, puis sonne la cloche |
+| S’habiller après une brique de plus | Trois briques à ajouter, soit huit briques en tout | La traversée est si courte que Moka reste sur le pont des voitures. Toucher le hublot pour découvrir le quai d’arrivée |
+| Poser une deuxième brique après la demande | Départ immédiat avec le cartable. La tour compte six briques | Le bateau s’éloigne et la famille rejoint l’école à pied |
+
+Pour discuter ensuite, on peut demander « Comment ça se fait que tu as pris le bateau les deux fois et que tu n’as été capitaine qu’une fois ? » Laisser l’enfant proposer son explication, puis essayer ensemble en changeant une seule décision.
+
+Pour vérifier le nettoyage de la table, laisser déborder le lait et passer le doigt sur les trois taches.
+
+## Reprendre le développement
+
+| Fichier | Point de départ |
+| --- | --- |
+| [index.html](index.html), [style.css](style.css) | Accueil, ordre des scripts, mise en page et adaptation aux écrans |
+| [moka.js](moka.js) | Menu, bruitages, outils communs et scénarios des deux dernières aventures dans `go` |
+| [matin.js](matin.js), [matin.css](matin.css) | Rêve de Moka, réveil, choix et dessin des voies |
+| [jour.js](jour.js), [jour.css](jour.css) | Premier matin, gestes et conséquences. Commencer par `departMatin` et `chambre` |
+| [pouvoir.js](pouvoir.js), [pouvoir.css](pouvoir.css) | Barre, hublot, découverte du pouvoir, carte racontée et confirmation du retour |
+| [briques.js](briques.js), [briques.css](briques.css) | Formes, rotation et placement des briques, construction de la tour et atelier libre |
+| [lecture.js](lecture.js), [voix.js](voix.js) | Lecture, sous-titres et dialogues français avec leurs MP3 |
+| Fichiers WebP et SVG | Décors, personnages, objets et icônes. Les images en grille sont cadrées par le code et les styles |
+
+Avec Node.js, lancer `node outils/test-rails.cjs` pour contrôler les tracés, les retours et le nombre de briques sur les trois parcours. Lancer `node outils/tour.cjs` pour contrôler les formes, les rotations, la pose, le retrait, les souvenirs et les trois durées de jeu après le repas.
+
+Le [guide des voix](outils/README.md) explique comment extraire les textes et les enregistrements, remplacer une réplique puis remettre les sons dans le jeu.
+
+Les [crédits des voix](credits-voix.txt) détaillent les modèles et les corpus. Les licences des polices accompagnent [Nunito](OFL.txt) et [Fraunces](Fraunces-OFL.txt).

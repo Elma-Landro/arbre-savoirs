@@ -1,0 +1,116 @@
+/* La chambre et la vue du port entourent le jeu de construction. */
+.chapter .ico.emblB{background-image:none}
+.emblB svg{width:100%;height:100%}
+.jour:has(.chantier) .rum{padding:0}
+.chantier{
+ position:relative;display:grid;grid-template-areas:"chambre briques" "port briques";
+ width:min(97cqw,208cqh);height:min(95cqh,65cqw);grid-template-columns:41% 1fr;
+ grid-template-rows:minmax(0,2fr) minmax(0,1fr);gap:min(1.25cqw,2.4cqh);
+}
+.vignette,.vuePort,.atelierMoka{
+ position:relative;overflow:hidden;border:clamp(2px,.3vw,6px) solid #ffdc8c;
+ border-radius:clamp(14px,2.2vw,34px);box-shadow:0 .45vh 0 #9c562e,0 1.4vh 3vh #043d48a6;container-type:size;background:#cc8442
+}
+.vignette{grid-area:chambre}
+.vignette .decor .art{width:max(100%,151cqh);left:50%;translate:-50% 0}
+.vuePort{grid-area:port;background:#349bb2;isolation:isolate}
+.vuePort .decor{z-index:-1}
+.vuePort .decor .art{width:max(100%,141cqh);height:max(100%,44cqw);top:50%;translate:0 -48%}
+.navette{position:absolute;left:38%;width:min(38%,82cqh);top:55%;translate:-50% -50%;transition:left 1.85s cubic-bezier(.27,.56,.45,1),scale 1.85s}
+.navette .objet{position:relative;animation:bercer 1.8s ease-in-out infinite alternate}
+.navette:before{content:'';position:absolute;inset:auto 10% 12%;height:8%;background:#e5fff7b0;border-radius:100%;box-shadow:-1.3cqw .69cqh 1.7cqh #d6fff5}
+.vuePort.loin .navette:before{left:-72%;animation:ecume .42s infinite alternate}
+@keyframes bercer{from{transform:translateY(-2%) rotate(-2.2deg)}to{transform:translateY(2.4%) rotate(2deg)}}
+@keyframes ecume{to{scale:.85;opacity:.62}}
+.tenue{left:45.7%;top:70%;height:57%}
+.tenue.propose{cursor:pointer}
+.tenue.propose:before{content:"";position:absolute;inset:-15% -22%}
+.tenue.bis{left:20%;top:75%}
+.tenue.bis .objet{width:min(95%,46cqh)}
+.atelierMoka{min-width:0}
+.atelierMoka{grid-area:briques;display:grid;grid-template-rows:minmax(0,1fr) clamp(57px,21cqh,155px);background:#bb7739;isolation:isolate;touch-action:none}
+.cielTour{position:relative;background:#7dd8ed url(fenetre.webp) center center/100% 100% no-repeat;min-height:0;overflow:hidden}
+.socleBriques,.batie{width:100%;height:100%;display:block;position:absolute;inset:0;touch-action:none;transform:none!important;transition:none;cursor:crosshair}
+.socleBriques:focus-visible{outline-offset:-6px}
+.batie{filter:drop-shadow(0 3px 1.1px #54333055)}
+.nbBriques{position:absolute;pointer-events:none;right:4%;top:6%;color:#0d4964;background:#ffffefed;box-shadow:0 2px 0 #1366805c;letter-spacing:-.02em;border-radius:3em;font-size:clamp(14px,min(3.9cqw,5.2cqh),30px);padding:.15em .68em}
+.tiroir{
+ position:relative;display:flex;align-items:center;justify-content:center;gap:2.6%;padding:0 4%;
+ border-top:clamp(2px,.5vw,7px) solid #96511d;background:linear-gradient(#ffce6f,#e89137);
+ box-shadow:inset 0 3px #ffe2a2,inset 0 -7px #ab491e38;min-height:0;container-type:size
+}
+.pieceBac{
+ width:26%;height:76%;min-height:40px;position:relative;touch-action:none;cursor:grab;
+ border-radius:clamp(8px,2cqw,22px);background:linear-gradient(#ffde93,#fff0bd);border:clamp(2px,.5cqw,4px) solid #c1742a;
+ box-shadow:0 .5cqw #a55829,inset 0 .5cqw .5cqw #9a5c1f40;transform:none!important;transition:background .18s
+}
+.pieceBac svg{position:absolute;inset:5% 8%;width:84%;height:90%;filter:drop-shadow(1px 3px 1.5px #68391345)}
+.pieceBac[aria-pressed=true]:enabled{background:#fffad2;border-color:#fff;box-shadow:0 0 0 .68cqw #0d8c85,0 1cqw 0 #075267}
+.pieceBac[aria-pressed=true]:enabled svg{animation:vient .3s ease-out}
+.pieceBac:active svg{scale:.94}
+.pivotBrique{flex-shrink:0;width:clamp(39px,min(13cqw,71cqh),90px)}
+.pivotBrique svg,.retirerBloc svg{width:73%}
+.pivotBrique:active svg{rotate:50deg}
+.retirerBloc{position:absolute;top:5%;left:5%;width:clamp(40px,10cqw,80px);background:#b44922}
+.retirerBloc svg{scale:-1 1}
+.retirerBloc:disabled{opacity:.55}
+.pauseBriques button{cursor:default}
+.pauseBriques .tiroir{filter:saturate(.58) brightness(.9)}
+.emportee{position:fixed;pointer-events:none;filter:drop-shadow(0 6px 6px #1534396b);transform:translate(-50%,-99%) rotate(-4deg);z-index:60}
+.emportee svg{display:block;width:100%}
+@keyframes vient{from{translate:0 13%;scale:.8}to{translate:none;scale:1}}
+@keyframes atterrir{0%{translate:0 -51px}58%{translate:0 3px}80%{translate:0 -4px}100%{translate:0}}
+.clicBrique{animation:atterrir .32s ease-out both}
+.fanion{transform-box:fill-box;transform-origin:bottom center;animation:leverFanion .62s cubic-bezier(.18,1.58,.54,1) both}
+@keyframes leverFanion{from{scale:0;rotate:-20deg}to{scale:1;rotate:0deg}}
+.appel .pieceBac{animation:ecoute .65s ease infinite alternate}
+.railsCarte .bonus svg{border-radius:0}
+.atelierLibre{position:absolute;right:2%;width:clamp(44px,7vmin,69px);aspect-ratio:1;border:2px solid #fff3bf;background:#ffedc5;border-radius:100%;box-shadow:0 3px 0 #884316}
+.atelierLibre svg{display:block;width:100%}
+[data-scene="atelier"] .chantier{grid-template-areas:"chambre briques" "chambre briques";grid-template-columns:31% 1fr}
+[data-scene="atelier"] .vignette .decor .art{width:max(100%,168cqh);left:83%}
+[data-scene="atelier"] .retourJeu{right:max(3vw,env(safe-area-inset-right))}
+.jour .jetons i{width:clamp(10px,1.39vw,23px)}
+.jour .jetons{gap:clamp(2px,.4vw,9px)}
+@container game (max-aspect-ratio:1/1){
+ .chantier,[data-scene="atelier"] .chantier{
+  width:min(96cqw,91cqh);height:97cqh;
+  grid-template-areas:"chambre port" "briques briques";
+  grid-template-columns:60% 1fr;grid-template-rows:min(35%,38cqw) minmax(0,1fr);gap:min(2.2cqw,1.6cqh)
+ }
+ .atelierMoka{grid-template-rows:minmax(0,1fr) clamp(60px,12cqh,106px)}
+ .vuePort .decor .art{width:137%;left:-24%;height:100%;translate:0 -50%}
+ .vuePort .navette{width:53%;top:59%}
+ .vignette .decor .art{width:100%}
+ [data-scene="atelier"] .chantier{grid-template-areas:"briques briques" "briques briques"}
+ [data-scene="atelier"] .vignette{display:none}
+ .jour:has(.chantier),.jour.avecCarte{grid-template-rows:clamp(61px,8.5cqh,99px) minmax(0,1fr) clamp(87px,13.8cqh,160px)}
+ .jour:has(.chantier) .quote,.jour.avecCarte .quote{font-size:clamp(16px,min(4.7cqw,3cqh),27px);flex-direction:row;gap:2vw;width:93%}
+ .jour .quote .longue{font-size:.91em}
+ .jour .jetons i{width:min(2.7vw,17px)}
+ .jour .tide{height:74%}
+ .jour .tide .objet{width:min(12vw,66px);height:auto}
+ .jour .tide>svg{width:min(9vw,54px);height:auto}
+ .jour .tide{width:auto;gap:1vw}
+ .jour.avecCarte .titrePlan{padding:0 15vw 0 35vw}
+ .titrePlan h1{font-size:min(5.4vw,3.8vh)}
+}
+@container game (min-aspect-ratio:1/1) and (max-height:590px){
+ .atelierMoka{grid-template-rows:minmax(0,1fr) clamp(53px,15cqh,90px)}
+ .jour .jetons i{width:11px}
+ .jour .tide{height:90%}
+ #game:has(.jour) #tools{top:6px}
+ .atelierLibre{width:39px}
+}
+@media (prefers-reduced-motion:reduce){
+ .navette,.pieceBac,.navette .objet,.clicBrique,.fanion,.pieceBac svg{animation:none!important;transition:none}
+}
+
+.mouetteVol{pointer-events:none;position:absolute;top:14%;width:14%;animation:oiseauDuPort 3.2s linear both}
+.mouetteVol svg{display:block;width:100%}
+.aile{transform-origin:65px 41px;animation:battre .42s ease-in-out infinite alternate}
+@keyframes oiseauDuPort{0%{left:-17%;top:17%}53%{top:8%}100%{left:102%;top:22%}}
+@keyframes battre{from{transform:rotate(11deg)}to{transform:rotate(-25deg) scaleY(-.74)}}
+[data-scene="quai"] .thing.bateau.parti{animation-name:dejaParti}
+@keyframes dejaParti{from{left:77%;top:55%;scale:.62}to{left:112%;top:51%;scale:.42}}
+@media(prefers-reduced-motion:reduce){[data-scene="quai"] .thing.bateau.parti{left:88%;top:54%;scale:.47;animation:none}.mouetteVol{display:none}}
