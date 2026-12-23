@@ -389,3 +389,15 @@ Le dépôt accueille deux jeux autonomes sous [`jeux/`](jeux/). La vallée de Lu
 Dans une copie Git propre, `python3 jeux/verifier.py` a validé les 695 fichiers de la distribution de Luciole après extraction et réassemblage, ses 678 voix web, ses trois exemples, ses 681 pistes embarquées et la présence du PDF. Pour Moka, les 228 répliques ont pu être extraites puis réintégrées à l’identique. Les tests ont couvert 46 rendus de la carte et 2 772 poses et retraits de briques. La vérification de syntaxe des 14 scripts JavaScript a réussi.
 
 Une vérification séparée a contrôlé les liens relatifs des six guides de jeu et de lancement. Les tests du prototype FastAPI et React restent distincts et n’ont pas été relancés pour cet import.
+
+## 24 décembre 2026 · Moka 8
+
+Les trois aventures partagent un panneau de hauteur fixe. Le portrait et la flèche accompagnent la parole. La main indique quand agir. Le menu garde les fins découvertes dans le navigateur. Les portraits utilisent les illustrations existantes, y compris les expressions de Papa et de Moka pendant la dispute.
+
+Sur la tour du matin, les deux choix s’affichent après l’interruption. Le temps avance en fonction des briques posées. Sur la carte verticale, chaque éclair reprend la scène et la construction correspondantes en un geste.
+
+### Contrôles de la version 8
+
+- Dans Chrome, contrôle à 390 × 690 et 768 × 1 024, puis vérification du menu, de la carte, de l’atelier et du choix en 1 024 × 768. La première version des cartes dépassait sur le panneau. Le réglage des lignes de la grille a corrigé ce défaut. Les panneaux des scènes mesurent 173 et 256 pixels arrondis dans les deux formats portrait.
+- Essais du réveil, de la réécoute, des quatre premières briques, de l’appui bref et de l’appui long. Vérification du retard, de l’habillage, des gants, du lait renversé et du nettoyage. Essais de la barre, de la cloche, du hublot et du chemin à pied. Retour à la demande de Maman avec la tour conservée.
+- Les fichiers d’illustration et de voix sont identiques à ceux de la version 7. Le vérificateur de jeux a validé les 228 répliques, la syntaxe des 17 scripts, les 46 rendus de carte, neuf écoutes, trois retours et 2 772 poses et retraits. Les six guides contiennent 54 liens internes vérifiés.

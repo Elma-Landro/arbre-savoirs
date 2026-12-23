@@ -1,116 +1,160 @@
-/* La chambre et la vue du port entourent le jeu de construction. */
-.chapter .ico.emblB{background-image:none}
-.emblB svg{width:100%;height:100%}
-.jour:has(.chantier) .rum{padding:0}
-.chantier{
- position:relative;display:grid;grid-template-areas:"chambre briques" "port briques";
- width:min(97cqw,208cqh);height:min(95cqh,65cqw);grid-template-columns:41% 1fr;
- grid-template-rows:minmax(0,2fr) minmax(0,1fr);gap:min(1.25cqw,2.4cqh);
+/* Le plateau utilise toute la place entre les bords de l'écran et la réplique. */
+.jour .rum:has(>.atelierMoka,.choixTour){padding:0;overflow:hidden}
+.atelierMoka,.choixTour{
+ position:absolute;inset:0;overflow:hidden;isolation:isolate;touch-action:none;container-type:size
 }
-.vignette,.vuePort,.atelierMoka{
- position:relative;overflow:hidden;border:clamp(2px,.3vw,6px) solid #ffdc8c;
- border-radius:clamp(14px,2.2vw,34px);box-shadow:0 .45vh 0 #9c562e,0 1.4vh 3vh #043d48a6;container-type:size;background:#cc8442
+.atelierMoka{
+ display:grid;grid-template-rows:minmax(0,1fr) clamp(118px,26.5cqh,196px);
+ background:#efa64b;--hauteurOutil:clamp(48px,7vmin,68px);
+ --outilsY:max(79px,calc(env(safe-area-inset-top) + 71px),11vmin)
 }
-.vignette{grid-area:chambre}
-.vignette .decor .art{width:max(100%,151cqh);left:50%;translate:-50% 0}
-.vuePort{grid-area:port;background:#349bb2;isolation:isolate}
-.vuePort .decor{z-index:-1}
-.vuePort .decor .art{width:max(100%,141cqh);height:max(100%,44cqw);top:50%;translate:0 -48%}
-.navette{position:absolute;left:38%;width:min(38%,82cqh);top:55%;translate:-50% -50%;transition:left 1.85s cubic-bezier(.27,.56,.45,1),scale 1.85s}
-.navette .objet{position:relative;animation:bercer 1.8s ease-in-out infinite alternate}
-.navette:before{content:'';position:absolute;inset:auto 10% 12%;height:8%;background:#e5fff7b0;border-radius:100%;box-shadow:-1.3cqw .69cqh 1.7cqh #d6fff5}
-.vuePort.loin .navette:before{left:-72%;animation:ecume .42s infinite alternate}
-@keyframes bercer{from{transform:translateY(-2%) rotate(-2.2deg)}to{transform:translateY(2.4%) rotate(2deg)}}
-@keyframes ecume{to{scale:.85;opacity:.62}}
-.tenue{left:45.7%;top:70%;height:57%}
-.tenue.propose{cursor:pointer}
-.tenue.propose:before{content:"";position:absolute;inset:-15% -22%}
-.tenue.bis{left:20%;top:75%}
-.tenue.bis .objet{width:min(95%,46cqh)}
-.atelierMoka{min-width:0}
-.atelierMoka{grid-area:briques;display:grid;grid-template-rows:minmax(0,1fr) clamp(57px,21cqh,155px);background:#bb7739;isolation:isolate;touch-action:none}
-.cielTour{position:relative;background:#7dd8ed url(fenetre.webp) center center/100% 100% no-repeat;min-height:0;overflow:hidden}
-.socleBriques,.batie{width:100%;height:100%;display:block;position:absolute;inset:0;touch-action:none;transform:none!important;transition:none;cursor:crosshair}
+.cielTour{
+ position:relative;min-height:0;overflow:hidden;
+ background:#5ecdf4 url(fenetre.webp) center center/100% 100% no-repeat
+}
+.socleBriques,.batie{
+ width:100%;height:100%;display:block;position:absolute;inset:0;touch-action:none;
+ transform:none!important;transition:none;cursor:crosshair
+}
 .socleBriques:focus-visible{outline-offset:-6px}
 .batie{filter:drop-shadow(0 3px 1.1px #54333055)}
-.nbBriques{position:absolute;pointer-events:none;right:4%;top:6%;color:#0d4964;background:#ffffefed;box-shadow:0 2px 0 #1366805c;letter-spacing:-.02em;border-radius:3em;font-size:clamp(14px,min(3.9cqw,5.2cqh),30px);padding:.15em .68em}
+.reperePose{filter:drop-shadow(0 2px 1px #127d9d80)}
+.atelierMoka:not(:has(.guide8)) .socleBriques:not(:active) .reperePose{
+ animation:viseTour 1.45s ease-in-out infinite
+}
+@keyframes viseTour{50%{translate:0 -6px}}
+/* Pictogramme de but, sans texte ou décompte. */
+.nuageTour{
+ position:absolute;left:50%;translate:-50% 0;top:var(--outilsY);
+ width:clamp(83px,min(30cqw,22cqh),180px);aspect-ratio:1.75;
+ pointer-events:none;filter:drop-shadow(0 5px 0 #b9e6f4) drop-shadow(0 2px 2px #007b9e40);
+ border-radius:50%;background:
+  radial-gradient(ellipse 26% 50% at 43% 50%,white 98%,transparent),
+  radial-gradient(ellipse 25% 40% at 64% 57%,white 98%,transparent)
+}
+.nuageTour:before{
+ content:"";position:absolute;inset:34% 1% 0;border-radius:200px;background:#fff
+}
+.nuageTour span,.nuageTour span:before{
+ position:absolute;clip-path:polygon(50% 0,65% 32%,100% 37%,74% 63%,81% 99%,50% 82%,18% 99%,24% 63%,0 37%,35% 32%)
+}
+.nuageTour span{top:22%;left:32%;width:36%;aspect-ratio:1;background:#e08817}
+.nuageTour span:before{content:"";inset:12% 13%;background:linear-gradient(#ffeb82,#ffbb1b)}
+.outilTour{
+ position:absolute;top:var(--outilsY);width:var(--hauteurOutil);height:var(--hauteurOutil);
+ display:grid;place-items:center;touch-action:none;border-radius:50%;
+ border:3px solid #12686a;background:#fff7e2;color:#116568;
+ box-shadow:0 3px #08536057;transition:box-shadow .16s;-webkit-touch-callout:none
+}
+.outilTour svg{width:63%;height:63%;grid-area:1/1}
+.outilTour:disabled{opacity:.52}
+.recommencerTour,.retirerBloc{left:max(16px,env(safe-area-inset-left))}
+.recommencerTour:active{transform:none!important}
+.recommencerTour svg:first-child{scale:-1 1}
+.recommencerTour .appuiTour{
+ position:absolute;width:129%;height:129%;color:#e54515;rotate:-90deg;stroke-dasharray:100;stroke-dashoffset:100
+}
+.recommencerTour.enAppui .appuiTour{stroke-dashoffset:0;transition:stroke-dashoffset 950ms linear}
+.retirerBloc{top:calc(var(--outilsY) + var(--hauteurOutil) + 12px)}
+.pivotBrique,.cheminsTour{right:max(16px,env(safe-area-inset-right))}
+.pivotBrique svg{width:80%;height:80%}
+.pivotBrique span{
+ position:absolute;width:25%;height:20%;background:var(--teinte);
+ border:1.5px solid #123b41;border-radius:2px;box-shadow:inset 0 2px #ffffff90;
+ rotate:20deg;transition:rotate .2s
+}
+.pivotBrique:active span{rotate:110deg}
+.cheminsTour{top:max(14px,env(safe-area-inset-top));background:#e54e1e;border-color:#fff5da;color:white}
+.jour[data-scene="atelier"] .bande{display:none}
 .tiroir{
- position:relative;display:flex;align-items:center;justify-content:center;gap:2.6%;padding:0 4%;
- border-top:clamp(2px,.5vw,7px) solid #96511d;background:linear-gradient(#ffce6f,#e89137);
- box-shadow:inset 0 3px #ffe2a2,inset 0 -7px #ab491e38;min-height:0;container-type:size
+ position:relative;display:grid;align-items:stretch;grid-template-columns:repeat(3,minmax(0,1fr));gap:3%;
+ padding:clamp(10px,2.7cqh,21px) 4% clamp(44px,9.5cqh,76px);
+ border-top:clamp(2px,.5vw,7px) solid #a3541e;background:linear-gradient(#f7ad52,#eba14b);
+ box-shadow:inset 0 3px #ffe2a2;min-height:0
 }
 .pieceBac{
- width:26%;height:76%;min-height:40px;position:relative;touch-action:none;cursor:grab;
- border-radius:clamp(8px,2cqw,22px);background:linear-gradient(#ffde93,#fff0bd);border:clamp(2px,.5cqw,4px) solid #c1742a;
- box-shadow:0 .5cqw #a55829,inset 0 .5cqw .5cqw #9a5c1f40;transform:none!important;transition:background .18s
+ min-width:48px;min-height:48px;position:relative;touch-action:none;cursor:grab;
+ border-radius:clamp(14px,4cqw,26px);background:linear-gradient(#ffdf9f,#ffe8b6);
+ border:clamp(3px,.55cqw,5px) solid #b66c26;
+ box-shadow:inset 0 2px 2px #a3541e28;transform:none!important;transition:background .18s
 }
-.pieceBac svg{position:absolute;inset:5% 8%;width:84%;height:90%;filter:drop-shadow(1px 3px 1.5px #68391345)}
-.pieceBac[aria-pressed=true]:enabled{background:#fffad2;border-color:#fff;box-shadow:0 0 0 .68cqw #0d8c85,0 1cqw 0 #075267}
-.pieceBac[aria-pressed=true]:enabled svg{animation:vient .3s ease-out}
+.pieceBac svg{position:absolute;inset:5% 7%;width:86%;height:90%;filter:drop-shadow(1px 3px 1.5px #68391345)}
+.pieceBac[aria-pressed=true]:enabled{
+ background:#fffbef;border-color:#126864;box-shadow:0 0 0 2px #126864
+}
 .pieceBac:active svg{scale:.94}
-.pivotBrique{flex-shrink:0;width:clamp(39px,min(13cqw,71cqh),90px)}
-.pivotBrique svg,.retirerBloc svg{width:73%}
-.pivotBrique:active svg{rotate:50deg}
-.retirerBloc{position:absolute;top:5%;left:5%;width:clamp(40px,10cqw,80px);background:#b44922}
-.retirerBloc svg{scale:-1 1}
-.retirerBloc:disabled{opacity:.55}
 .pauseBriques button{cursor:default}
-.pauseBriques .tiroir{filter:saturate(.58) brightness(.9)}
-.emportee{position:fixed;pointer-events:none;filter:drop-shadow(0 6px 6px #1534396b);transform:translate(-50%,-99%) rotate(-4deg);z-index:60}
+.emportee{
+ position:fixed;pointer-events:none;filter:drop-shadow(0 6px 6px #1534396b);
+ transform:translate(-50%,-99%) rotate(-4deg);z-index:60
+}
 .emportee svg{display:block;width:100%}
-@keyframes vient{from{translate:0 13%;scale:.8}to{translate:none;scale:1}}
 @keyframes atterrir{0%{translate:0 -51px}58%{translate:0 3px}80%{translate:0 -4px}100%{translate:0}}
 .clicBrique{animation:atterrir .32s ease-out both}
 .fanion{transform-box:fill-box;transform-origin:bottom center;animation:leverFanion .62s cubic-bezier(.18,1.58,.54,1) both}
 @keyframes leverFanion{from{scale:0;rotate:-20deg}to{scale:1;rotate:0deg}}
-.appel .pieceBac{animation:ecoute .65s ease infinite alternate}
-.railsCarte .bonus svg{border-radius:0}
-.atelierLibre{position:absolute;right:2%;width:clamp(44px,7vmin,69px);aspect-ratio:1;border:2px solid #fff3bf;background:#ffedc5;border-radius:100%;box-shadow:0 3px 0 #884316}
-.atelierLibre svg{display:block;width:100%}
-[data-scene="atelier"] .chantier{grid-template-areas:"chambre briques" "chambre briques";grid-template-columns:31% 1fr}
-[data-scene="atelier"] .vignette .decor .art{width:max(100%,168cqh);left:83%}
-[data-scene="atelier"] .retourJeu{right:max(3vw,env(safe-area-inset-right))}
-.jour .jetons i{width:clamp(10px,1.39vw,23px)}
-.jour .jetons{gap:clamp(2px,.4vw,9px)}
-@container game (max-aspect-ratio:1/1){
- .chantier,[data-scene="atelier"] .chantier{
-  width:min(96cqw,91cqh);height:97cqh;
-  grid-template-areas:"chambre port" "briques briques";
-  grid-template-columns:60% 1fr;grid-template-rows:min(35%,38cqw) minmax(0,1fr);gap:min(2.2cqw,1.6cqh)
- }
- .atelierMoka{grid-template-rows:minmax(0,1fr) clamp(60px,12cqh,106px)}
- .vuePort .decor .art{width:137%;left:-24%;height:100%;translate:0 -50%}
- .vuePort .navette{width:53%;top:59%}
- .vignette .decor .art{width:100%}
- [data-scene="atelier"] .chantier{grid-template-areas:"briques briques" "briques briques"}
- [data-scene="atelier"] .vignette{display:none}
- .jour:has(.chantier),.jour.avecCarte{grid-template-rows:clamp(61px,8.5cqh,99px) minmax(0,1fr) clamp(87px,13.8cqh,160px)}
- .jour:has(.chantier) .quote,.jour.avecCarte .quote{font-size:clamp(16px,min(4.7cqw,3cqh),27px);flex-direction:row;gap:2vw;width:93%}
- .jour .quote .longue{font-size:.91em}
- .jour .jetons i{width:min(2.7vw,17px)}
- .jour .tide{height:74%}
- .jour .tide .objet{width:min(12vw,66px);height:auto}
- .jour .tide>svg{width:min(9vw,54px);height:auto}
- .jour .tide{width:auto;gap:1vw}
- .jour.avecCarte .titrePlan{padding:0 15vw 0 35vw}
- .titrePlan h1{font-size:min(5.4vw,3.8vh)}
-}
-@container game (min-aspect-ratio:1/1) and (max-height:590px){
- .atelierMoka{grid-template-rows:minmax(0,1fr) clamp(53px,15cqh,90px)}
- .jour .jetons i{width:11px}
- .jour .tide{height:90%}
- #game:has(.jour) #tools{top:6px}
- .atelierLibre{width:39px}
-}
-@media (prefers-reduced-motion:reduce){
- .navette,.pieceBac,.navette .objet,.clicBrique,.fanion,.pieceBac svg{animation:none!important;transition:none}
-}
-
 .mouetteVol{pointer-events:none;position:absolute;top:14%;width:14%;animation:oiseauDuPort 3.2s linear both}
 .mouetteVol svg{display:block;width:100%}
 .aile{transform-origin:65px 41px;animation:battre .42s ease-in-out infinite alternate}
 @keyframes oiseauDuPort{0%{left:-17%;top:17%}53%{top:8%}100%{left:102%;top:22%}}
 @keyframes battre{from{transform:rotate(11deg)}to{transform:rotate(-25deg) scaleY(-.74)}}
+
+/* L'image d'origine de la demande reste en haut, au-dessus des deux réponses. */
+.choixTour{
+ --hauteurCarte:clamp(136px,min(40cqw,29.3cqh),236px);
+ --basCarte:clamp(49px,11.3cqh,84px);
+ background:repeating-conic-gradient(from 25deg,#fbd9940b 0deg 12deg,transparent 12deg 24deg),
+ radial-gradient(ellipse at 50% 85%,#267d77,#0e4b54 87%)
+}
+.fondChoixTour{
+ position:absolute;inset:0 0 calc(var(--hauteurCarte) + var(--basCarte) - 36px);
+ container-type:size;overflow:hidden;
+ mask-image:linear-gradient(transparent 0,#000 24%,#000 85%,transparent)
+}
+.fondChoixTour .art{
+ position:absolute;top:42px;width:max(100cqw,min(130cqw,calc(175cqh - 74px)));
+ height:max(calc(100cqh - 42px),56.25cqw);left:var(--pos);
+ transform:translateX(calc(-1 * var(--pos)));background-size:201.1% 201.4%;
+ mask-image:linear-gradient(transparent 0,#000 17%)
+}
+.cartesTour{
+ grid-template-rows:minmax(0,1fr);position:absolute;bottom:var(--basCarte);left:50%;translate:-50% 0;
+ width:min(92%,133cqh,790px);height:var(--hauteurCarte);
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%
+}
+.carteTour{
+ min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) max-content;place-items:center;gap:3%;min-width:0;
+ background:#fff7df;border:clamp(3px,.9cqw,6px) solid #efaf52;
+ border-radius:clamp(18px,6cqw,33px);box-shadow:0 5px #633f24,0 8px 8px #15353b55;
+ font-family:Nunito,"Trebuchet MS",sans-serif;font-weight:700;color:#153a43;
+ padding:clamp(6px,1.65cqh,14px) 0 clamp(8px,2.35cqh,18px);
+ text-align:left;letter-spacing:-.03em;line-height:1.05;font-size:clamp(22px,min(5.65cqw,4.2cqh),35px);
+ -webkit-text-stroke:.025em currentColor
+}
+.carteTour .objet,.carteTour svg{
+ min-height:0;height:100%;width:auto;max-width:100%;object-fit:contain;aspect-ratio:1
+}
+.carteTour svg{filter:drop-shadow(0 2px 1px #48241733)}
+.carteTour>span:last-child{padding:0 4px;text-wrap:balance}
+@container(max-width:350px){
+ .carteTour>span:last-child{padding:0 7%;min-height:2.1em}
+}
+@container(min-aspect-ratio:6/5){
+ .fondChoixTour .art{top:6%;transform:translateX(-50%);left:50%;height:max(94cqh,51cqw);width:max(100cqw,154cqh)}
+ .fondChoixTour{mask-image:linear-gradient(#000c,#000 20%,#000 85%,transparent)}
+ .choixTour{--hauteurCarte:clamp(104px,28cqh,182px);--basCarte:clamp(26px,9cqh,64px)}
+ .cartesTour{width:min(90%,150cqh,730px)}
+}
+@container(max-height:400px){
+ .atelierMoka{grid-template-rows:minmax(0,1fr) 91px;--outilsY:67px}
+ .tiroir{padding:8px 13% 32px}
+ .nuageTour{top:67px;width:74px}
+}
+@media (prefers-reduced-motion:reduce){
+ .pieceBac,.clicBrique,.fanion,.reperePose,.pieceBac svg{animation:none!important;transition:none}
+ .mouetteVol{display:none}
+}
+/* Conserver l'animation du quai, où le bateau est déjà au large. */
 [data-scene="quai"] .thing.bateau.parti{animation-name:dejaParti}
 @keyframes dejaParti{from{left:77%;top:55%;scale:.62}to{left:112%;top:51%;scale:.42}}
-@media(prefers-reduced-motion:reduce){[data-scene="quai"] .thing.bateau.parti{left:88%;top:54%;scale:.47;animation:none}.mouetteVol{display:none}}
+@media(prefers-reduced-motion:reduce){[data-scene="quai"] .thing.bateau.parti{left:88%;top:54%;scale:.47;animation:none}}

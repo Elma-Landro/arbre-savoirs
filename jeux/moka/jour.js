@@ -3,8 +3,6 @@ let mat,scene,stage,travaux=[],stopJeu=null;
 const ciel=['debout','combinaison','inquietude','orage','aBord','tropTard','chemin','pardon','table','vite','lait','port'];
 const legende=['Moka attend en pyjama dans sa chambre.','Moka porte sa combinaison jaune.','Maman montre sa montre à Moka.','Papa crie et Moka se bouche les oreilles.','Moka pilote le bateau avec ses parents.','Moka est en larmes. Le bateau est parti sans eux.','Ils montent à pied jusqu’à l’école.','Papa se met à la hauteur de Moka et lui présente ses excuses.','Les trois héros se retrouvent à table.','Maman surveille sa montre. La famille se dépêche.','Du lait a éclaboussé la table.','Le port et le ponton.', 'Moka dort au lever du jour.', 'Il ouvre les yeux et aperçoit ses briques.', 'Moka joue en pyjama avec ses briques.', 'Maman tend sa tenue à Moka, qui tient encore sa brique.', 'Moka et ses parents restent près des voitures, au pont inférieur du bateau.', 'Dans le hublot, le quai de l’école est déjà tout proche.', 'L’éclair de Moka brille. Il découvre son pouvoir de remonter le temps.', 'Au port, le bateau traverse le chenal entre le ponton et l’école.', 'Papa présente ses excuses à Moka.', 'Moka retrouve sa tour après le petit déjeuner.', 'Moka brandit son drapeau rouge.', 'Moka retrouve ses briques après l’école.'];
 const dessins=['Tenue jaune','Cape rouge','Locomotive','Pot de lait','Bol','Cuillère','Torchon','Cartable','Bateau'];
-const heures=['On a le temps de jouer','Il faut se préparer','Le bateau va partir'];
-const palette=['#46c9a9','#ffc349','#ef8151'];
 function apart(ms,fn){const t=setTimeout(fn,ms);travaux.push(()=>clearTimeout(t));return t}
 function clearJourney(){
  travaux.splice(0).forEach(f=>f());stopJeu?.();stopJeu=null;
@@ -15,41 +13,6 @@ function departMatin(){
 }
 function sprite(i){
  return '<span class="objet obj'+i+'" aria-hidden="true" style="--dx:'+([0,49,98][i%3])+'%;--dy:'+([0,49,99][Math.floor(i/3)])+'%"></span>';
-}
-function pendule(){
- const n=mat.early,places=tempsPourJouer(mat);
- return '<div class="tide turn'+n+'" aria-label="'+heures[n]+', '+places+' briques après le petit déjeuner" style="--tide:'+palette[n]+'">'+
- '<svg aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="33" r="28" fill="#ffefc0" stroke="#ae6930" stroke-width="3"/><circle cx="32" cy="33" r="23" fill="var(--tide)" stroke="#fffcdd" stroke-width="2"/><path d="M32 13v3 M32 50v3 M12 33h3 M49 33h3" stroke="#fff9cd" stroke-width="4" stroke-linecap="round"/><path d="M32 33V20 M32 33l'+['-14 3','12 -5','3 -18'][n]+'" stroke="#123f47" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="33" r="3.6" fill="#fff3c1" stroke="#aa6124" stroke-width="1.5"/></svg>'+
- '<div class="jetons">'+Array.from({length:6},(_,j)=>'<i class="'+(j<places?'full':'')+'"></i>').join('')+'</div>'+sprite(8)+'</div>'
-}
-function tableau(index,key,nom){
- const pic=index;
- const title=legende[index-20]||descriptions[index]||'';
- display('jour','<section class="screen jour" data-scene="'+key+'"><div class="bande">'+pendule()+'</div><div class="rum"><div class="plateau"><div class="decor" role="img" aria-label="'+title+'">'+art(pic)+'</div><div class="jeu"></div></div></div><div class="lecteur"><div class="quote" aria-live="polite"><div id="portrait"></div><p id="subtitle"></p>'+round('read','Réécouter','listen','read')+'</div></div></section>');
- cleanup=clearJourney;scene=$('.jeu');stage=$('.plateau');
- $('#read').onclick=replay;$('#game').dataset.partie=key;
-}
-function recit(keys,apres=null,indice=null){
- const area=scene;
- const rows=keys.map(k=>[repertoire[k][0],repertoire[k][1],null,k]);
- const show=(key,words,who)=>{
-  if(scene!==area||!area?.isConnected)return;
-  indice?.(key);
-  const caption=$('#portrait');
-  caption.setAttribute('aria-label',whoNames[who]||'');
-  $('#subtitle').classList.toggle('longue',words.length>78);
-  caption.innerHTML=item(who);
-  if(['orage','pardon','manqué','marche'].includes($('.jour').dataset.scene)&&[8,9,10].includes(who)){
-   caption.innerHTML='<span class="qui">'+({8:'Moka',9:'Papa',10:'Maman'})[who]+'</span>'
-  }
-  $('#subtitle').textContent=words;
-  if(key==='angry'){sound('boom');stage.classList.remove('grondement');void stage.offsetWidth;stage.classList.add('grondement')}
-  if(key==='first2')sound('bell');
-  if(key==='rewind2'||key==='book'){const targets=scene.querySelectorAll('.boutfin button');targets.forEach((b,j)=>b.classList.toggle('indiquer',j===(key==='book'?1:0)))}
- };
- const over=()=>{if(area?.isConnected&&apres){repeat=()=>narrate(rows,null,show);apres()}};
- repeat=()=>narrate(rows,apres?over:null,show);
- repeat()
 }
 function place(el,x,y,w){
  el.style.setProperty('--px',x+'%');el.style.setProperty('--py',y+'%');
@@ -104,6 +67,7 @@ function bindMove(b,onMove,onEnd,onTap,onStart,onCancel){
 }
 /* Le geste est montré après un temps d'hésitation. Il n'y a pas de pénalité de temps. */
 function guide(b,tx,ty,delai=5800){
+ cible8(b);
  if(!b.isConnected||!scene.contains(b)||b.dataset.guide)return;
  b.dataset.guide='1';
  const area=scene;
@@ -130,20 +94,21 @@ function moveTo(b,tx,ty,done,r=21,parallel=false){
  const hit=(x,y)=>Math.hypot(x-tx,(y-ty)*.6)<r*.93;
  const ok=()=>{
    if(locked||b.classList.contains('docking'))return;
+   cible8(null);
    b.style.pointerEvents='none';b.classList.add('docking');t.classList.remove('showAim','onAim');
    place(b,tx,ty);if(!parallel)locked=true;hush();repeat=null;
    apart(220,()=>{t.remove();if(!parallel)locked=false;done()})
  };
  let bad=0;
  bindMove(b,(x,y)=>{place(b,x,y);t.classList.toggle('onAim',hit(x,y))},(x,y)=>{
-   if(hit(x,y))ok();else{reset();sound('tap');if(++bad===2)recit(['cant'])}
+   if(hit(x,y))ok();else{reset();sound('tap');if(++bad===2)consigne(['cant'])}
  },ok,()=>t.classList.add('showAim'),reset);
 }
 function chambre(){
  tableau(20,'chambre');
  const suit=element(0,16,58,28,'Habiller Moka');
  moveTo(suit,51,55,()=>{sound('cloth');sparkle(suit);mettreTenue()},27);
- recit(['tenueSeule'])
+ consigne(['tenueSeule'])
 }
 function mettreTenue(){
  tableau(21,'gants');
@@ -158,14 +123,14 @@ function mettreTenue(){
     else if(!both[1-j].classList.contains('docking'))guide(both[1-j],j?34:69,46,3750)
   },17,true)
  });
- guide(both[0],34,46,4600);recit(['glove'])
+ guide(both[0],34,46,4600);consigne(['glove'])
 }
 function cape(){
  const cape=element(1,17,68,26,'Attacher la cape');
  moveTo(cape,52,43,()=>{
   bye(cape,()=>{mat.dress=true;tableau(mat.early===2?29:3,'prêt');sound('ready');recit([mat.early===2?'quick':'ready'],dejeuner)},220)
  },21);
- recit(['cape'])
+ consigne(['cape'])
 }
 function dejeuner(){
  tableau(mat.early===2?29:28,'lait');
@@ -187,7 +152,7 @@ function dejeuner(){
   if(!last)last=t;
   level+=Math.min(350,t-last)/46;last=t;sync();
   if(!alert&&level>=51){
-   alert=true;sound('bell');recit([holding?'stopword':'stopNow'])
+   alert=true;sound('bell');consigne([holding?'stopword':'stopNow'])
   }
   if(level>100){complete(false);return}
   frame=requestAnimationFrame(animate)
@@ -205,24 +170,24 @@ function dejeuner(){
   pouring=true;last=0;hush();aim.classList.remove('showAim');
   place(jug,63.5,54);jug.classList.add('verse');
   tone(300,0,.32,.045,580);tone(283,.28,.32,.036,405);
-  recit([holding?'stop':'stopTap']);frame=requestAnimationFrame(animate)
+  consigne([holding?'stop':'stopTap']);frame=requestAnimationFrame(animate)
  }
  function stop(){
   if(!pouring)return;
   if(level>=51){complete(true);return}
   pouring=false;last=0;rest();cancelAnimationFrame(frame);
-  recit(['stopmore','milkhelp'])
+  consigne(['stopmore','milkhelp'])
  }
  function tap(){if(locked)return;if(pouring)stop();else start()}
  bindMove(jug,(x,y)=>{
    if(!pouring){place(jug,x,y);if(Math.hypot(x-51,(y-76)*.6)<16)start(true)}
  },(x,y)=>{
-   if(pouring&&level<8){holding=false;recit(['stopTap']);return}
+   if(pouring&&level<8){holding=false;consigne(['stopTap']);return}
    if(pouring)stop();else rest()
  },tap,()=>{if(!pouring)aim.classList.add('showAim')},()=>{if(pouring)stop();else rest()});
  scene.addEventListener('click',e=>{if(pouring&&!e.target.closest('button'))stop()});
 
- guide(jug,51,70,4850);recit(['pour','milkhelp'])
+ guide(jug,51,70,4850);consigne(['pour','milkhelp'])
 }
 function nettoyer(){
  tableau(30,'torchon');
@@ -250,7 +215,7 @@ function nettoyer(){
  function rub(x,y){if(locked)return;place(towel,Math.min(92,Math.max(8,x)),Math.min(89,Math.max(10,y)));stains.forEach(s=>{if(Math.hypot(s.x-x,(s.y-y)*.6)<14)wipe(s)})}
  function one(){const s=stains.find(s=>!s.off);if(s)rub(s.x,s.y)}
  bindMove(towel,rub,rub,one);guide(towel,76,78,4200);
- recit(['splash','tip'])
+ consigne(['splash','tip'])
 }
 function manger(bowl){
  scene.querySelector('.aim')?.remove();
@@ -264,7 +229,7 @@ function manger(bowl){
      locked=true;mat.ate=true;hush();repeat=null;apart(360,()=>mat.early===2?cartable():constructionApres())
    }
   },20);
-  recit([count?'eat2':'yum'])
+  consigne([count?'eat2':'yum'])
  }
  fork()
 }
@@ -280,7 +245,7 @@ function cartable(){
  tableau(late?6:3,'cartable');
  const b=element(7,late?38:81,73,25,'Mettre le cartable');
  moveTo(b,late?68:48,57,()=>bye(b,quai),23);
- recit([late?'mustgo':'bagcall','bag'])
+ consigne([late?'mustgo':'bagcall','bag'])
 }
 function sirene(){
  [207.6,261.6,311].forEach((v,j)=>{tone(v,0,1.3,.048-j*.009,v*.96,'triangle');tone(v,1.01,1.25,.04-j*.009,v*.94,'triangle')})
@@ -291,14 +256,13 @@ function quai(){
  const bat=element(8,mat.early?60:43,59,31,missed?false:'Monter dans le bateau');
  bat.classList.add('bateau');
  if(missed){
-   sirene();bat.classList.add('parti');recit(['miss']);
-   apart(3170,()=>{
+   sirene();bat.classList.add('parti');recit(['miss'],()=>{
     tableau(25,'manqué');
     recit(['lost','lost2'],chemin)
    });
  }else{
    action(bat,()=>{sound('bell');bye(bat,mat.early===0?capitaine:pontDesVoitures)});
-   recit(['board'])
+   cible8(bat);consigne(['board'])
  }
 }
 function clocheDuPort(){
@@ -308,21 +272,21 @@ function clocheDuPort(){
    sound('bell');sparkle(bell,21);sirene();bell.classList.add('sonne');
    bell.disabled=true;finMatin('capJoie')
  });
- recit(['capCloche'])
+ cible8(bell);consigne(['capCloche'])
 }
 function chemin(){
  tableau(26,'marche');
  let i=0;
- const tracks=[[19,83],[40,79],[63,73],[82,61],[90,30]];
+ const tracks=[[19,77],[40,76],[63,73],[82,61],[90,30]];
  function step(){
    const [x,y]=tracks[i];
    const p=element(0,x,y,12,'Avancer sur le chemin','<svg viewBox="0 0 85 85" aria-hidden="true"><g fill="#23454c" transform="rotate(28 43 43)"><ellipse cx="22" cy="26" rx="9" ry="12"/><ellipse cx="43" cy="17" rx="9" ry="13"/><ellipse cx="64" cy="26" rx="9" ry="12"/><path d="M44 34C29 32 11 54 16 64S38 68 43 68 66 78 71 64 54 34 44 34Z"/></g></svg>');
    p.classList.add('token','pas');p.style.setProperty('--tilt',i%2?'12deg':'-9deg');
-   action(p,()=>{
+   cible8(p);action(p,()=>{
      p.disabled=true;p.setAttribute('aria-hidden','true');p.className='thing token trace';tone(134,0,.24,.055,68,'triangle');
      if(++i===tracks.length)finMatin('walkback');
-     else{if(i===2)recit(['walk2']);step()}
+     else{if(i===2)consigne(['walk2']);step()}
    })
  }
- step();recit(['walk'])
+ step();consigne(['walk'])
 }

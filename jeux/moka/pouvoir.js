@@ -5,7 +5,7 @@ const pouvoirIcone='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50
 let pouvoirConnu=false;
 function capitaine(){
  tableau(24,'capitaine');
- const barre=element(0,58,87,31,'Tourner la barre du bateau',roueMatin);
+ const barre=element(0,59,79,30,'Tourner la barre du bateau',roueMatin);
  barre.className='thing barreDuBateau';
  const roue=barre.querySelector('svg');
  let doigt=null,angle=0,dernier=0,depart=0,termine=false;
@@ -34,13 +34,13 @@ function capitaine(){
  barre.onpointerup=e=>{if(doigt===e.pointerId){doigt=null;tourner()}};
  barre.onpointercancel=barre.onlostpointercapture=()=>{doigt=null};
  action(barre,tourner);
- recit(['capTouche'])
+ cible8(barre);consigne(['capTouche'])
 }
 
 function pontDesVoitures(){
  tableau(36,'voitures');
  // Le hublot de l'illustration est le seul geste à réaliser sur ce pont.
- const fenetre=element(0,86,33,24,'Regarder par le hublot','<span aria-hidden="true"></span>');
+ const fenetre=element(0,88,33,23,'Regarder par le hublot','<span aria-hidden="true"></span>');
  fenetre.className='thing hublot';fenetre.disabled=true;
  action(fenetre,()=>{
    locked=true;hush();repeat=null;fenetre.disabled=true;
@@ -51,14 +51,14 @@ function pontDesVoitures(){
      finMatin('dejaRive')
    })
  });
- recit(['encoreBas','enHaut','tropCourt','dommage','portAction'],null,k=>{
-   if(k==='dommage'||k==='portAction')fenetre.disabled=false
+ recit(['encoreBas','enHaut','tropCourt','dommage'],()=>{
+   fenetre.disabled=false;cible8(fenetre);consigne(['portAction'])
  })
 }
 
 function finMatin(phrase){
  if(mat.end)return;
- mat.end=true;
+ mat.end=true;finTrouvee8(0,mat.early);
  recit([phrase],decouverte)
 }
 
@@ -72,9 +72,11 @@ function decouverte(){
    [392,494,587,784,988].forEach((hz,i)=>tone(hz,i*.1,.6,.028));
    sparkle(embleme,16)
  };
- recit(pouvoirConnu?['etSi','appelEclair']:['etSi','pouvoir','appelEclair'],null,k=>{
+ recit(pouvoirConnu?['etSi']:['etSi','pouvoir'],()=>{
+   embleme.disabled=false;cible8(embleme);consigne(['appelEclair'])
+ },k=>{
    if(k===(pouvoirConnu?'etSi':'pouvoir'))eveiller();
-   if(k==='appelEclair')embleme.disabled=false
+
  });
  action(embleme,()=>{
    locked=true;embleme.disabled=true;hush();repeat=null;
@@ -83,7 +85,7 @@ function decouverte(){
  })
 }
 
-// En revenant dans le temps, le film repasse par les scènes réellement vécues.
+// Le geste sur un éclair déclenche à lui seul le film et la reprise.
 function retourAuMatin(cible){
  locked=true;hush();repeat=null;
  const photos=[mat.early===2?26:mat.early?36:24,mat.early===2?29:28,21];
@@ -100,97 +102,60 @@ function retourAuMatin(cible){
  if(moins)imageDuPasse(photos[photos.length-1]);
  else photos.forEach((v,j)=>apart(1710*j/photos.length,()=>imageDuPasse(v)));
  [988,784,587,494,392].forEach((f,j)=>tone(f,j*.18,.44,.03,f*.84));
- recit(['okTemps']);
+ cible8(null);narrate(lignes8(['okTemps']));
  apart(moins?1200:1750,()=>{
    if(cible==='soleil'){departMatin();return}
    mat=retourBriques(mat,Number(cible));interruption(mat.early)
  })
 }
 
-// La carte est réservée au dénouement. Écouter ou choisir un souvenir ne déplace jamais Moka.
+// Les trois fins s'écoutent sans modifier la construction ni les fins découvertes.
 function carteMatin(){
- // La transition de l’éclair est terminée. La carte gère ses touches pendant le récit.
- locked=false;
+ locked=false;hush();repeat=null;
  const premier=!pouvoirConnu;
  const section=$('.jour');
  section.classList.add('avecCarte');section.dataset.scene='chemins';
  $('#game').dataset.partie='chemins';
- $('.rum').inert=true;$('.bande').inert=true;
- section.insertAdjacentHTML('beforeend','<div class="titrePlan"><h1>Les chemins du matin</h1><button class="atelierLibre" aria-label="Retrouver ma tour après l’école" hidden>'+emblemeBrique()+'</button></div><div class="carteMatin"><div class="feuille"><div class="railsCarte"></div><div class="commandeTemps"></div></div></div>');
- const libreTour=$('.atelierLibre');
+ $('.rum').innerHTML='<div class="titrePlan"><h1>Les chemins du matin</h1><button class="atelierLibre" aria-label="Retrouver ma tour après l’école" disabled>'+emblemeBrique()+'</button></div>'+
+   '<div class="carteMatin"><div class="railsCarte"></div></div>';
+ scene=stage=$('.carteMatin');
+ const libreTour=$('.atelierLibre'),plan=$('.railsCarte');
  action(libreTour,()=>jeuTour('libre'));
- const plan=$('.railsCarte'), commande=$('.commandeTemps');
- let choix=null,libre=false;
- const souvenirs={soleil:['retourSoleil',soleilMatin],0:['retourMere',item(10)],1:['retourMontre',montreMatin]};
- function dessiner(version=mat){
-   plan.classList.toggle('possible',version!==mat);
-   plan.innerHTML=planSVG(version);
-   const passeMontre=(version.preview??version.early)>0;
-   const suite=[...plan.querySelectorAll('.depart,.maman,.fait'+(passeMontre?',.montre':''))];
-   suite.sort((a,b)=>parseFloat(a.style.left)-parseFloat(b.style.left));
-   suite.forEach((v,i)=>{
-     v.style.setProperty('--passage',Math.round(i*3060/(suite.length-1))+'ms');
-     v.classList.add('parcours')
-   });
-   autoriser(libre)
- }
  function autoriser(ok){
-   libre=ok;plan.classList.toggle('recap',!ok);
+   libreTour.disabled=!ok;
+   plan.classList.toggle('recap',!ok);
    plan.querySelectorAll('button').forEach(b=>b.disabled=!ok)
  }
- function retirer(){
-   choix=null;commande.replaceChildren();
-   plan.querySelectorAll('.memoire').forEach(b=>b.classList.remove('memoire'));
-   plan.classList.remove('ecouteSuite','ecouteChoix')
+ function dessiner(version=mat){
+   plan.innerHTML=planSVG(version);
+   autoriser(false);
+   plan.querySelectorAll('[data-ligne]').forEach(b=>action(b,()=>entendre(Number(b.dataset.ligne))));
+   plan.querySelectorAll('[data-retour]').forEach(b=>action(b,()=>{
+     autoriser(false);
+     sparkle(b);retourAuMatin(b.dataset.retour)
+   }))
  }
- function expliquer(){
-   retirer();libre=false;dessiner();
-   const suite=[premier?'premiereFois':'tempsVoir','choix'+mat.early,'effet'+mat.early];
-   if(premier)suite.push('sensEffet','autresIssues');
-   suite.push('choixTemps');
-   recit(suite,()=>{
-     pouvoirConnu=true;repeat=expliquer;
-     if(premier)apart(9000,()=>{
-       if(choix!==null||locked||sequence||document.hidden||plan.classList.contains('possible')||repeat!==expliquer)return;
-       recit(['vraieVie','invitation'],()=>{repeat=expliquer})
-     })
-   },k=>{
-     if(k==='autresIssues'||k==='choixTemps'){
-       autoriser(true);pouvoirConnu=true;libreTour.hidden=false;
-     }
-     plan.classList.toggle('ecouteSuite',k==='autresIssues');
-     plan.classList.toggle('ecouteChoix',k==='choixTemps')
-   })
+ function agir(){
+   autoriser(true);
+   consigne(['choixTemps'],null,()=>cible8(plan.querySelector(mat.early?'.montre':'.maman')),
+     typo8('Touche un éclair pour remonter le temps !'))
  }
  function entendre(i){
-   retirer();dessiner({...mat,preview:i});
+   dessiner({...mat,preview:i});
    sound('bell');
    recit([['siCapitaine','siVoiture','siAPied'][i]],()=>{
-     dessiner();plan.classList.add('ecouteChoix');
-     recit(['choixTemps'],()=>{repeat=expliquer})
+     dessiner();agir()
    })
  }
- function souvenir(cible,b){
-   retirer();choix=cible;
-   if(plan.classList.contains('possible')){dessiner();b=plan.querySelector('[data-retour="'+cible+'"]')}
-   b.classList.add('memoire');
-   const [texte,portrait]=souvenirs[cible];
-   commande.innerHTML='<div class="destination">'+portrait+'<svg class="vers" viewBox="0 0 44 40" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20H39M25 7 39 20 25 33"/></svg><button aria-label="Confirmer le retour dans le temps" class="validerTemps" disabled>'+pouvoirIcone+'</button></div>';
-   const oui=commande.querySelector('button');
-   sound('tap');
-   recit([texte,'validerTemps'],null,k=>{if(k==='validerTemps')oui.disabled=false});
-   action(oui,()=>{
-     if(choix!==cible||oui.disabled)return;
-     oui.disabled=true;autoriser(false);sparkle(oui);
-     retourAuMatin(cible)
+ dessiner();
+ const suite=[premier?'premiereFois':'tempsVoir','choix'+mat.early,'effet'+mat.early];
+ if(premier)suite.push('sensEffet','vraieVie');
+ recit(suite,()=>{
+   pouvoirConnu=true;
+   if(!premier){agir();return}
+   autoriser(true);
+   consigne(['autresIssues','invitation'],agir,k=>{
+     cible8(k==='invitation'?libreTour:plan.querySelector('.arrivee:not(.fait)'))
    })
- }
- plan.onclick=e=>{
-   const b=e.target.closest('button');
-   if(!libre||!b||b.disabled||locked)return;
-   enableSound();
-   if(b.hasAttribute('data-ligne'))entendre(Number(b.dataset.ligne));
-   else souvenir(b.dataset.retour,b)
- };
- expliquer()
+ })
 }

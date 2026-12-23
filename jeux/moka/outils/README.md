@@ -12,7 +12,7 @@ python3 outils/voix.py extraire ../atelier-moka
 
 1. Ouvrir `../atelier-moka/dialogues.json`. Chaque identifiant correspond à une paire formée du texte et du numéro de voix. Les numéros 8, 9 et 10 désignent Moka, Papa et Maman. Les autres numéros utilisent la narration.
 2. Modifier par exemple le texte de `demande` en gardant son identifiant. Remplacer `../atelier-moka/mp3/demande.mp3` par un enregistrement de la nouvelle phrase ou utiliser la synthèse facultative ci-dessous.
-3. Dans les deux dernières aventures et le menu, [moka.js](../moka.js) cherche le son par texte exact. Modifier aussi la phrase dans ce fichier, ponctuation comprise. Le matin, les répliques sont appelées par identifiant depuis les scripts du jeu, notamment [jour.js](../jour.js), [matin.js](../matin.js) et [pouvoir.js](../pouvoir.js).
+3. Dans les deux dernières aventures, [autres8.js](../autres8.js) retrouve le son par locuteur et par texte. Le menu utilise les titres de [moka.js](../moka.js). Modifier aussi la phrase dans le fichier correspondant, ponctuation comprise. Le matin, les répliques sont appelées par identifiant depuis les scripts du jeu, notamment [jour.js](../jour.js), [matin.js](../matin.js), [tour8.js](../tour8.js) et [pouvoir.js](../pouvoir.js).
 
 Pour réintégrer les changements, exécuter la commande suivante.
 
@@ -20,7 +20,7 @@ Pour réintégrer les changements, exécuter la commande suivante.
 python3 outils/voix.py integrer ../atelier-moka
 ```
 
-Cette commande reconstruit `voix.js` et actualise les répliques de secours dans `lecture.js`. Recharger le jeu et contrôler le texte et la voix avec le casque. Conserver ces deux fichiers ensemble dans Git, ainsi que les éventuels changements de scénario. Le dossier de travail reste à part.
+Cette commande reconstruit `voix.js` et actualise les répliques de secours dans `lecture.js`. Recharger le jeu et contrôler le texte et la voix avec le bouton Réécouter. Conserver ces deux fichiers ensemble dans Git, ainsi que les éventuels changements de scénario. Le dossier de travail reste à part.
 
 ## Retrouver les voix de la tour
 

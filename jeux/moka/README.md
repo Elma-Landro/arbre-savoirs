@@ -6,7 +6,7 @@ Un jeu d’aventure en français pour les enfants qui ne lisent pas encore. Moka
 
 ## Jouer hors ligne
 
-Télécharger le dossier complet, le décompresser, puis ouvrir [index.html](index.html) dans un navigateur récent. Appuyer sur **Jouer** pour lancer la narration. Le bouton casque répète la consigne. Les illustrations, les polices et les dialogues enregistrés accompagnent le jeu.
+Télécharger le dossier complet, le décompresser, puis ouvrir [index.html](index.html) dans un navigateur récent. Appuyer sur **Jouer** pour lancer la narration. Sur **Choisis ton aventure**, le haut‑parleur règle le son. Dans les histoires, le haut‑parleur du panneau répète la réplique ou la consigne. Le livre ramène aux aventures. Les illustrations, les polices et les dialogues enregistrés accompagnent le jeu.
 
 Pour tester les modifications avec un serveur local, ouvrir un terminal dans ce dossier.
 
@@ -15,6 +15,10 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Ouvrir [le jeu dans le navigateur](http://127.0.0.1:8000/) et arrêter le serveur avec Ctrl+C. Aucune compilation à prévoir.
+
+## Reconnaître le moment de jouer
+
+Quand le panneau est crème, écouter le personnage puis toucher la flèche **Continuer**. Sur le panneau jaune, la main et **À toi !** invitent à agir directement dans la scène. Les pastilles du menu correspondent aux fins découvertes sur ce navigateur. Si le stockage local est bloqué, elles restent visibles pendant la session.
 
 ## Les trois aventures
 
@@ -26,11 +30,11 @@ Ouvrir [le jeu dans le navigateur](http://127.0.0.1:8000/) et arrêter le serveu
 
 Choisir une brique en bas de l’écran et la faire glisser à l’endroit voulu sur le socle. On peut aussi toucher une brique, puis toucher l’endroit où la poser. La flèche ronde fait tourner la pièce sélectionnée. Les quatre premières briques permettent de découvrir le jeu.
 
-Maman arrive et demande à Moka de s’habiller. Dès que Maman a fait sa demande et que la tenue s’allume, toucher la tenue pour se préparer ou poser une nouvelle brique pour continuer à jouer. Si Moka poursuit sa construction, Maman lui indique l’heure sur sa montre. Le bateau s’éloigne à mesure que Moka ajoute des briques en pyjama.
+Maman arrive et demande à Moka de s’habiller. Deux cartes permettent de répondre. **Je m’habille** envoie dans la chambre. **Je joue encore** redonne la main pour placer une brique. Maintenir la flèche de gauche pendant environ une seconde recommence uniquement la phase de construction en cours. Si Moka poursuit sa construction, Maman lui indique l’heure sur sa montre. Le bateau s’éloigne à mesure que Moka ajoute des briques en pyjama.
 
 Après la traversée ou la marche, le médaillon de Moka s’illumine. Toucher son éclair ouvre la carte des chemins du matin. Le jeu raconte le trajet en orange avant d’ouvrir les autres possibilités.
 
-Toucher la roue, la voiture ou les empreintes pour entendre une autre histoire. On peut en écouter plusieurs. Pour rejouer, sélectionner un souvenir. La voix nomme ce moment et on peut encore changer d’avis. Seul l’éclair près du souvenir déclenche le retour.
+Toucher la roue, la voiture ou les empreintes pour entendre une autre histoire. On peut en écouter plusieurs. Pour changer de décision, toucher une seule fois un éclair. Le retour est immédiat. Le soleil permet de reprendre depuis le début.
 
 - **Soleil** — reprendre au réveil.
 - **Maman** — revenir à la première demande.
@@ -40,7 +44,7 @@ En revenant à la demande de Maman ou à sa montre, on retrouve la tour et le ti
 
 ### Après l’école
 
-Sur la carte, le bouton en forme de briques permet de retrouver la tour pour continuer à la construire librement. La flèche courbe sur la zone de construction enlève la dernière brique. Celle du tiroir fait pivoter la pièce sélectionnée. La flèche droite en haut de l’écran ramène à la carte. Le jeu libre prend une copie de la construction du matin pour laisser les souvenirs intacts.
+Sur la carte, le bouton en forme de briques permet de retrouver la tour pour continuer à la construire librement. Le signe moins enlève la dernière brique. La flèche ronde à droite fait pivoter la pièce sélectionnée. La flèche orange ramène à la carte. Le jeu libre prend une copie de la construction du matin pour laisser les souvenirs intacts.
 
 ### Vérifier les trois matins
 
@@ -61,10 +65,13 @@ Pour vérifier le nettoyage de la table, laisser déborder le lait et passer le 
 | Fichier | Point de départ |
 | --- | --- |
 | [index.html](index.html), [style.css](style.css) | Accueil, ordre des scripts, mise en page et adaptation aux écrans |
-| [moka.js](moka.js) | Menu, bruitages, outils communs et scénarios des deux dernières aventures dans `go` |
-| [matin.js](matin.js), [matin.css](matin.css) | Rêve de Moka, réveil, choix et dessin des voies |
+| [moka.js](moka.js) | Couverture, démarrage, bruitages et accès aux illustrations |
+| [matin.js](matin.js), [matin.css](matin.css) | Rêve de Moka, réveil, souvenirs, dessin des voies et présentation du ruban de mer |
+| [interface8.js](interface8.js), [interface8.css](interface8.css) | Menu, découvertes locales, portraits, consignes, dialogues, préchargement et fondus |
+| [tour8.js](tour8.js) | Appel de Maman, choix et reprise de la tour après le repas |
+| [autres8.js](autres8.js), [autres8.css](autres8.css) | Scénarios de la cape, de la plume et des coussins |
 | [jour.js](jour.js), [jour.css](jour.css) | Premier matin, gestes et conséquences. Commencer par `departMatin` et `chambre` |
-| [pouvoir.js](pouvoir.js), [pouvoir.css](pouvoir.css) | Barre, hublot, découverte du pouvoir, carte racontée et confirmation du retour |
+| [pouvoir.js](pouvoir.js), [pouvoir.css](pouvoir.css) | Barre, hublot, découverte du pouvoir, carte racontée et retour en un appui |
 | [briques.js](briques.js), [briques.css](briques.css) | Formes, rotation et placement des briques, construction de la tour et atelier libre |
 | [lecture.js](lecture.js), [voix.js](voix.js) | Lecture, sous-titres et dialogues français avec leurs MP3 |
 | Fichiers WebP et SVG | Décors, personnages, objets et icônes. Les images en grille sont cadrées par le code et les styles |
