@@ -1,6 +1,24 @@
-# 🌳 L'Arbre des Savoirs — MVP V2 (Jeu de Scène Interactif)
+# L’Arbre des Savoirs
 
-Jeu éducatif interactif pour enfants de 3 à 8 ans : l'enfant explore des chaînes
+**[Jouer à Moka et la famille Tonnerre](https://moka-famille-tonnerre.balanceddaisy7.chatgpt.site)** · [Découvrir La vallée de Luciole](jeux/luciole/) · [Jouer hors ligne](jeux/)
+
+D’où vient le lait dans mon bol ? Comment en verser juste assez ? Si je joue encore un peu, aurai-je le temps de prendre le bateau ? L’Arbre des Savoirs réunit des jeux où l’enfant cherche une réponse en agissant, en observant le résultat et en recommençant. Les voix et les images lui permettent de jouer avant de savoir lire.
+
+## Trois branches qui se croisent
+
+| Branche | Ce que l’enfant explore | Où commencer |
+| --- | --- | --- |
+| **Savoirs** | Les métiers, les matières et les liens entre les étapes de fabrication. Qui transforme le blé en farine, puis la farine en pain ? | [La vallée de Luciole](jeux/luciole/), treize histoires et une Fabrique pour en inventer d’autres |
+| **Savoir-faire** | Les gestes, l’ordre des opérations et les ajustements. Comment travailler le métal à la forge ou arrêter de verser le lait au bon moment ? | [Les scènes de métiers](#prototype-des-métiers) et le petit déjeuner de Moka. Une branche à développer à partir de ces premiers gestes. |
+| **Savoir-être** | Les émotions, les limites et les conséquences d’un choix. Que peut faire Moka quand on l’appelle en pleine construction ? Et quand c’est lui qui dit non ? | [Moka et la famille Tonnerre](jeux/moka/), trois aventures et un pouvoir pour remonter le temps |
+
+Dans *La tour du matin*, l’enfant tourne et emboîte les briques. Maman arrive et demande à Moka de s’habiller. La tour sera-t-elle encore là après le petit déjeuner ? En remontant le temps, l’enfant retrouve sa construction et peut essayer un autre choix. Une même scène relie ainsi le geste et la vie en famille.
+
+Le [guide des jeux](jeux/) indique quoi ouvrir pour jouer, comment reprendre le développement et quels tests lancer. Les deux jeux autonomes fonctionnent sans clé ni serveur applicatif. Les instructions ci-dessous concernent le prototype des métiers.
+
+## Prototype des métiers
+
+Dans cette version pour les enfants de 3 à 8 ans, l'enfant explore des chaînes
 de savoir-faire (matériaux → transformations → objets) en **jouant des scènes
 interactives**. Il accomplit des gestes concrets (glisser le minerai au four,
 marteler l'acier, scier le bois) via **glisser-déposer**, guidé pas à pas par

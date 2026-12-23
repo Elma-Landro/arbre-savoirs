@@ -371,3 +371,21 @@ carte forgeron après completion du fondeur.
 - `data-testid="scene-done"` sur ResultReveal (tests E2E).
 - `useProgress` rétrocompatible (ancien state sans `inventory` → `{}` par défaut).
 - `markCompleted(recipeId)` sans 2e arg fonctionne encore (resultIds=[]).
+
+---
+
+## 23 décembre 2026 · Les métiers, la vallée de Luciole et Moka
+
+Le dépôt accueille deux jeux autonomes sous [`jeux/`](jeux/). La vallée de Luciole (édition 3) fait découvrir les métiers et les transformations. Dans Moka et la famille Tonnerre (édition 7), l’enfant peut rejouer une scène pour voir les conséquences de ses choix. Le guide relie les savoirs, les savoir-faire et les savoir-être à partir d’un même petit déjeuner.
+
+### Périmètre
+
+- Le prototype des métiers garde ses répertoires, son graphe de connaissances et son démarrage actuel. Le lien public de Moka reste inchangé.
+- Chaque jeu a son propre commit d’import. Luciole comprend les pages assemblées, la version autonome, les enregistrements à la demande, les fiches papier et les outils d’extraction. Ses modules avant compilation ne figurent pas dans la distribution disponible. Moka comprend son code, ses illustrations, les voix, les outils de reprise et les tests du matin.
+- Les notices de chaque jeu restent avec leurs ressources. Les parties personnelles et la configuration de l’hébergement ne font pas partie de cette importation.
+
+### Contrôles de l’import
+
+Dans une copie Git propre, `python3 jeux/verifier.py` a validé les 695 fichiers de la distribution de Luciole après extraction et réassemblage, ses 678 voix web, ses trois exemples, ses 681 pistes embarquées et la présence du PDF. Pour Moka, les 228 répliques ont pu être extraites puis réintégrées à l’identique. Les tests ont couvert 46 rendus de la carte et 2 772 poses et retraits de briques. La vérification de syntaxe des 14 scripts JavaScript a réussi.
+
+Une vérification séparée a contrôlé les liens relatifs des six guides de jeu et de lancement. Les tests du prototype FastAPI et React restent distincts et n’ont pas été relancés pour cet import.
