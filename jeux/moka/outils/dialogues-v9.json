@@ -1,0 +1,74 @@
+{
+  "etToiMatin": [
+    "Et toi, tu fais quoi ? Tu t’habilles, ou tu joues encore ?",
+    14
+  ],
+  "pour": [
+    "Verse le lait. Stop au trait jaune !",
+    14
+  ],
+  "glove": [
+    "Mets les gants à Moka !",
+    14
+  ],
+  "capTouche": [
+    "À toi, capitaine ! Tourne la barre !",
+    9
+  ],
+  "autresIssues": [
+    "Touche la barre, la voiture ou les empreintes pour écouter les trois histoires.",
+    14
+  ],
+  "choixTemps": [
+    "Touche l’éclair pour changer ton choix !",
+    14
+  ],
+  "pivote": [
+    "Touche encore la brique choisie pour la faire tourner !",
+    14
+  ],
+  "trainCourt": [
+    "Pose encore une brique !",
+    14
+  ],
+  "premierJeu": [
+    "Fais une tour jusqu’aux nuages !",
+    14
+  ],
+  "atelier": [
+    "Agrandis ta tour comme tu veux !",
+    14
+  ],
+  "stop": [
+    "Lâche au trait jaune !",
+    14
+  ],
+  "stopTap": [
+    "Touche encore au trait jaune !",
+    14
+  ],
+  "reste1": [
+    "Encore une brique avant le bateau !",
+    14
+  ],
+  "reste2": [
+    "Encore deux briques avant le bateau !",
+    14
+  ],
+  "reste3": [
+    "Encore trois briques avant le bateau !",
+    14
+  ],
+  "reste4": [
+    "Encore quatre briques avant le bateau !",
+    14
+  ],
+  "reste5": [
+    "Encore cinq briques avant le bateau !",
+    14
+  ],
+  "reste6": [
+    "Encore six briques avant le bateau !",
+    14
+  ]
+}

@@ -1,5 +1,6 @@
 """Contrôles locaux sans installation, sans modifier les jeux."""
 import base64
+import json
 from pathlib import Path
 import re
 import shutil
@@ -55,7 +56,13 @@ with tempfile.TemporaryDirectory() as dossier:
     outil = copie / "outils/voix.py"
     python(outil, "extraire", atelier)
     sons = list((atelier / "mp3").glob("*.mp3"))
-    verifier(len(sons) == 228, "Nombre de voix inattendu dans Moka")
+    verifier(len(sons) == 235, "Nombre de voix inattendu dans Moka")
+    # Vérifier les consignes relues lors de la refonte du matin.
+    def dialogues(fichier):
+        return json.loads(fichier.read_text(encoding="utf-8"))
+    textes_moka = dialogues(atelier / "dialogues.json")
+    for cle, ligne in dialogues(moka / "outils/dialogues-v9.json").items():
+        verifier(textes_moka.get(cle) == ligne, f"Consigne V9 à vérifier dans les voix de Moka ({cle})")
     for p in mp3 + extraits + sons:
         verifier_mp3(p)
     python(outil, "integrer", atelier)
@@ -74,6 +81,7 @@ with tempfile.TemporaryDirectory() as dossier:
     if shutil.which("node"):
         subprocess.run(["node", moka / "outils/test-rails.cjs"], check=True)
         subprocess.run(["node", moka / "outils/tour.cjs"], check=True)
+        subprocess.run(["node", moka / "outils/lecture.cjs"], check=True)
         js = list(moka.glob("*.js")) + list((temp / "code").rglob("*.js"))
         for p in js:
             subprocess.run(["node", "--check", p], check=True)

@@ -26,6 +26,8 @@ Cette commande reconstruit `voix.js` et actualise les répliques de secours dans
 
 [dialogues-tour.json](dialogues-tour.json) conserve les 29 répliques créées ou modifiées pour la septième version. Ce sous-ensemble sert de repère quand on cherche une phrase. Pour travailler sur le jeu entier, extraire le répertoire complet avec la commande ci-dessus. Les ajustements phonétiques de `dire.py` agissent uniquement sur la synthèse. Les sous-titres gardent leur orthographe.
 
+[dialogues-v9.json](dialogues-v9.json) réunit les 18 prises de la neuvième version, dont la question complète au moment du choix, le lait, la barre et les six quantités de briques. Elles utilisent les réglages de la version 7. Le répertoire complet contient 235 prises. En cas de changement volontaire de consigne, mettre à jour le relevé correspondant pour `verifier.py`.
+
 ## Générer une nouvelle prise avec Piper
 
 Cette étape facultative utilise [dire.py](dire.py). L’environnement testé sous Linux comprend Python 3.12 et FFmpeg 7.1 avec l’encodeur `libmp3lame`. Après avoir installé FFmpeg, créer un environnement Python séparé.

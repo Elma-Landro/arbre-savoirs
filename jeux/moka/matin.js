@@ -4,24 +4,22 @@ function matinee(early=0){
 }
 function tempsPourJouer(m){return [6,3,0][m.early]-m.free}
 function retourBriques(m,n){
+ // Le retour ne fabrique pas une cinquième brique. On conserve les deux
+ // instants réellement vécus jusqu'à un nouveau départ au réveil.
+ if(!m.souvenirs[n])return null;
  const suite=matinee(n);
- suite.souvenirs=m.souvenirs.slice(0,n+1);
- suite.tour=copieTour(suite.souvenirs[n]||suite.souvenirs[0]||m.tour);
- // La montre est aussi explorable si le premier choix avait été la tenue.
- if(n===1&&!suite.souvenirs[1]){
-   emboiter(suite.tour,4);
-   suite.souvenirs[1]=copieTour(suite.tour)
- }
+ suite.souvenirs=m.souvenirs.slice();
+ suite.tour=copieTour(suite.souvenirs[n]);
  return suite
 }
 function eveil(){
  tableau(32,'sommeil');
  [0,.16,.53].forEach(t=>tone(1350,t,.16,.013,2250));
  recit(['lever'],()=>{
-   $('.jour').dataset.scene='rêve';
+   $('.jour').dataset.scene='rêve';$('.jour').dataset.image=24;
    $('.decor').insertAdjacentHTML('beforeend',art(24));
    recit(['reveCapitaine'],()=>{
-     $('.jour').dataset.scene='réveil';
+     $('.jour').dataset.scene='réveil';$('.jour').dataset.image=33;
      $('.decor').insertAdjacentHTML('beforeend',art(33));
      sound('ready');
      recit(['reveil'],()=>interruption(0,true))
@@ -45,7 +43,7 @@ function planSVG(m,mini=false) {
    [[288,236,'tour','Q273 266'],[302,194,'habitCarte','Q299 215'],[303,150,'bol'],[304,79,'arrivee']]
  ];
  const simulation=m.preview!=null;
- const ligne=m.preview??(m.decided||m.early===2?m.early:-1);
+ const ligne=m.preview??(m.end||m.decided||m.early===2?m.early:-1);
  const suite=ligne<0?[]:branches[ligne];
  const jusquALaMontre=(ligne<0?m.early:ligne)>0;
  let nb=suite.length;
@@ -69,19 +67,26 @@ function planSVG(m,mini=false) {
  function etape(point,contenu,classe,attributs=''){
    const [x,y]=point,tag=attributs?'button':'span';
    const rang=chemin.indexOf(point);
-   const style='left:'+x/3.6+'%;top:'+y/4.4+'%;--passage:'+Math.round(Math.max(rang,0)*3300/(chemin.length-1))+'ms';
+   const style='left:'+x/3.6+'%;top:'+y/4.4+'%';
    return '<'+tag+' '+attributs+' class="etape '+classe+(rang>=0?' fait':'')+'" style="'+style+'">'+contenu+'</'+tag+'>'
  }
  if(mini)return html+etape(chemin[chemin.length-1],'','ici');
  const retour=(id,nom)=>'data-retour="'+id+'" aria-label="'+nom+'"';
  const eclair='<span class="eclairRetour" aria-hidden="true">'+pouvoirIcone+'</span>';
  html+=etape(depart,soleilMatin,'depart',retour('soleil','Revenir au réveil'));
- html+=etape(maman,item(10)+eclair,'maman',retour(0,'Revenir à la demande de Maman'));
- html+=etape(montre,montreMatin+eclair,'montre',retour(1,'Revenir à la montre de Maman'));
+ // Un aperçu de fin ne suffit pas à débloquer une bifurcation.
+ function choix(point,icone,n,nom){
+   const classe=point[2];
+   return m.souvenirs[n]
+     ?etape(point,icone+eclair,classe,retour(n,nom))
+     :etape(point,icone,classe+' eteinte')
+ }
+ html+=choix(maman,item(10),0,'Revenir à la demande de Maman');
+ html+=choix(montre,montreMatin,1,'Revenir à la montre de Maman');
  const objets={habitCarte:item(0),bol:item(2),tour:emblemeBrique(1),bonus:emblemeBrique(3)};
  const repere=point=>etape(point,objets[point[2]],point[2]);
  html+=repere(encore[0]);
- const noms=['Capitaine','Voitures','À pied'];
+ const noms=['En bateau','En voiture','À pied'];
  const fins=['Capitaine à la barre','Sur le pont des voitures','À pied vers l’école'];
  branches.forEach((branche,j)=>{
    html+=branche.slice(0,-1).map(repere).join('');

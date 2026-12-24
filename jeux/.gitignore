@@ -5,3 +5,9 @@ __pycache__/
 /env-*/
 /modeles-*/
 /essai-*/
+
+# Luciole est distribuée comme un jeu statique autonome.
+# Lever uniquement les exclusions dist/ et *.mp3 des dossiers publiés.
+!/luciole/dist/
+!/luciole/dist/assets/voices/fr/*.mp3
+!/luciole/dist/examples/sons/*.mp3

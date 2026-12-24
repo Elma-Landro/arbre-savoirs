@@ -35,6 +35,7 @@ Pour imaginer une nouvelle histoire, partir d’une activité qui intéresse l�
 | 22 décembre 2026 | Moka 5 et 6 | Deux essais intermédiaires du matin autour du dialogue avec Maman |
 | 22 décembre 2026 | Moka 7 | La tour du matin, à construire avant et après le petit déjeuner, avec trois trajets possibles |
 | 24 décembre 2026 | Moka 8 | Les portraits accompagnent les voix. La main indique quand agir. Le bateau montre le temps qui passe et les éclairs ramènent au choix en un appui. |
+| 24 décembre 2026 | Moka 9 | Les dialogues suivent les visages et s’enchaînent après la voix. Le bateau approche à chaque brique et seuls les choix vécus portent un éclair. |
 
 Le premier import dans ce dépôt réunit **Luciole 3** et **Moka 7**. Le tableau retrace les étapes de conception. Les anciennes éditions restent dans l’archive Git d’origine. Pour suivre les prochaines évolutions, utiliser `git log -- jeux/moka` et `git log -- jeux/luciole`.
 

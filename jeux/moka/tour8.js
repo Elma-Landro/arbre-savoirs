@@ -27,9 +27,6 @@ function choixTour(){
   '</div></div>';
  scene=stage=espace.querySelector('.choixTour');
  const tenue=scene.querySelector('.habillerMoka'),briques=scene.querySelector('.jouerEncore');
- function ecouter(k){
-   cible8(k==='tenueCourt'?tenue:k==='trainCourt'?briques:null)
- }
  function choisir(b){
    if(tenue.disabled)return;
    tenue.disabled=briques.disabled=true;
@@ -46,7 +43,23 @@ function choixTour(){
  }
  action(tenue,()=>choisir(tenue));
  action(briques,()=>choisir(briques));
- consigne(mat.early?['etToi']:['tenueCourt','trainCourt','etToi'],null,ecouter,'Et toi,\ntu fais quoi\u00a0?')
+ consigne(['etToiMatin'])
+}
+
+// Six emplacements fixes, même si Moka n'a plus le temps que pour trois briques.
+function reserveTour(bac){
+ const reserve=document.createElement('span');
+ reserve.className='reserveTour';
+ reserve.setAttribute('role','img');
+ const brique='<svg viewBox="-8 -61 116 70" aria-hidden="true">'+
+   '<path d="M0 0V-40H10V-52H40V-40H60V-52H90V-40H100V0Z" fill="none" stroke="#996831" stroke-width="5" stroke-dasharray="9 7" stroke-linejoin="round"/>'+
+   '<g>'+dessinBrique({m:3,c:0,r:0})+'</g></svg>';
+ reserve.innerHTML=brique.repeat(6);
+ bac.querySelector('.cielTour').append(reserve);
+ return reste=>{
+   reserve.setAttribute('aria-label',reste+(reste===1?' brique à poser':' briques à poser'));
+   [...reserve.children].forEach((el,i)=>el.classList.toggle('vide',i>=reste))
+ }
 }
 
 function jeuTour(mode){
@@ -57,6 +70,7 @@ function jeuTour(mode){
  $('.rum').innerHTML='<div class="atelierMoka"></div>';
  const bac=scene=stage=$('.atelierMoka');
  const jeu=monterAtelier(bac,tour,{onPose,onRecommence,libre});
+ const afficherReste=apres?reserveTour(bac):null;
  stopJeu=jeu.stop;
  if(libre){
    const retour=document.createElement('button');
@@ -68,22 +82,29 @@ function jeuTour(mode){
    action(retour,()=>{tableau(38,'éclair');carteMatin()})
  }else majMer();
 
+ function decompter(){
+   const reste=tempsPourJouer(mat);
+   afficherReste(reste);
+   if(reste===1)sound('bell');
+   if(reste>0)consigne(['reste'+reste]);
+   return reste
+ }
  function expliquer(){
    if(libre){
-     consigne(['atelier','retourAtelier'],null,k=>cible8(k==='retourAtelier'?bac.querySelector('.cheminsTour'):null),
-       'Agrandis ta tour comme tu veux\u00a0!')
+     consigne(['atelier','retourAtelier'],null,k=>cible8(k==='retourAtelier'?bac.querySelector('.cheminsTour'):null))
    }else if(apres){
-     consigne(['aideTour'],null,null,'Continue ta tour jusqu’aux nuages\u00a0!')
+     decompter()
    }else if(debut){
-     consigne(['premierJeu'],null,null,'Fais une tour jusqu’aux nuages\u00a0!')
+     consigne(['premierJeu'])
    }else{
-     consigne(['trainCourt'],null,null,'Pose encore une brique\u00a0!')
+     consigne(['trainCourt'])
    }
  }
  function onRecommence(){
    // Seule la phase en cours est remise à zéro. Les choix en pyjama,
    // les souvenirs et les autres fins découvertes restent intacts.
-   if(apres){mat.free=dejaPosees;majMer()}
+   if(apres)mat.free=dejaPosees;
+   majMer();
    expliquer()
  }
  function suspendre(){
@@ -93,7 +114,8 @@ function jeuTour(mode){
    cible8(null);
    if(libre)return;
    if(debut){
-     if(nb===2)consigne(['plaisir'],null,null,'Fais une tour jusqu’aux nuages\u00a0!');
+     majMer();
+     if(nb===2)consigne(['plaisir']);
      if(nb===4){
        suspendre();mat.souvenirs[0]=copieTour(tour);
        apart(520,()=>{
@@ -104,9 +126,7 @@ function jeuTour(mode){
      }
    }else if(apres){
      mat.free++;majMer();
-     const reste=tempsPourJouer(mat);
-     if(reste===1){sound('bell');consigne(['derniereBrique'])}
-     if(reste===0){
+     if(decompter()===0){
        hush();repeat=null;jeu.terminer();
        apart(650,()=>{
          tableau(42,'drapeau');sound('ready');recit(['drapeau'],cartable)
@@ -134,7 +154,7 @@ function jeuTour(mode){
    apart(8300,()=>{if(!tour.pieces.length&&!sequence)consigne(['aideTour'])});
    apart(16600,()=>{
      if(tour.pieces.length<2&&!sequence){
-       consigne(['pivote'],()=>cible8(null),()=>cible8(bac.querySelector('.pivotBrique')))
+       consigne(['pivote'])
      }
    })
  }

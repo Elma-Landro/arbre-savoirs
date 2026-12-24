@@ -104,53 +104,120 @@ function moveTo(b,tx,ty,done,r=21,parallel=false){
    if(hit(x,y))ok();else{reset();sound('tap');if(++bad===2)consigne(['cant'])}
  },ok,()=>t.classList.add('showAim'),reset);
 }
+/* Les emplacements restent dans le tiroir. Seul l'objet pris par l'enfant
+   suit le doigt vers Moka, puis il laisse place à l'illustration suivante. */
+function vestiaire9(etape){
+ tableau(etape?21:20,etape?'gants':'chambre');
+ const glove='<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#0a3741" stroke-width="3.8" stroke-linejoin="round"><path fill="#116876" d="M28 66Q6 48 10 34C12 28 18 27 23 30L34 42 21 20Q18 7 28 8L44 29 41 13Q41 1 51 5L60 30 65 15Q71 5 78 15L76 40 85 34Q96 32 91 45L75 70 76 81 36 90Z"/><path fill="#f3b237" d="M27 72 77 63 82 82 35 93Z"/><path fill="none" stroke="#57bcb3" d="M32 53q10 8 24 6M49 32l-3-15M30 18l9 15"/></g></svg>';
+ const objets=[[sprite(0)],[glove,glove],[sprite(1)]];
+ const noms=[['Habiller Moka'],['Gant gauche','Gant droit'],['Attacher la cape']];
+ const espace=$('.rum');
+ espace.innerHTML='<div class="vestiaire9"><div class="chambre9">'+art(etape?21:20)+'</div><div class="tiroir"></div></div>';
+ scene=stage=espace.firstElementChild;
+ const tiroir=scene.querySelector('.tiroir');
+ objets.forEach((groupe,i)=>{
+  const caseBac=document.createElement('div');
+  caseBac.className='pieceBac'+(i===etape?' actuelle9':i<etape?' fait9':'');
+  groupe.forEach((dessin,j)=>{
+   const b=document.createElement(i===etape?'button':'span');
+   b.className='habit9'+(j?' miroir':'');
+   if(i===etape)b.setAttribute('aria-label',noms[i][j]);
+   else b.setAttribute('aria-hidden','true');
+   b.innerHTML=dessin;caseBac.append(b)
+  });
+  tiroir.append(caseBac)
+ });
+ return [...tiroir.querySelectorAll('button')]
+}
+// Les cibles suivent la même portion du dessin quelle que soit la largeur du téléphone.
+function habiller9(b,x,y,taille,done,cibleVisible=false){
+ const aire=scene,personnage=aire.querySelector('.art');
+ const t=ring(0,0,taille);
+ if(cibleVisible)t.classList.add('visible9');
+ let tx,ty,objet,essais=0;
+ function ajuster(){
+  const cadre=aire.getBoundingClientRect(),image=personnage.getBoundingClientRect(),slot=b.getBoundingClientRect();
+  tx=(image.left-cadre.left+image.width*x/100)*100/cadre.width;
+  ty=(image.top-cadre.top+image.height*y/100)*100/cadre.height;
+  place(t,tx,ty);place(b,(slot.left-cadre.left+slot.width/2)*100/cadre.width,(slot.top-cadre.top+slot.height/2)*100/cadre.height)
+ }
+ const tailleEcran=new ResizeObserver(ajuster);
+ tailleEcran.observe(aire);travaux.push(()=>tailleEcran.disconnect());ajuster();
+ function prendre(){
+  if(objet)return;
+  objet=element(0,parseFloat(b.style.getPropertyValue('--px')),parseFloat(b.style.getPropertyValue('--py')),taille,false,b.innerHTML);
+  objet.classList.add('enMain9');if(b.classList.contains('miroir'))objet.classList.add('miroir');
+  t.classList.add('showAim')
+ }
+ const surCible=(cx,cy)=>Math.hypot(cx-tx,(cy-ty)*.72)<taille;
+ function retour(){
+  objet?.remove();objet=null;t.classList.remove('showAim','onAim')
+ }
+ function poser(){
+  if(locked||b.disabled)return;
+  if(!objet){prendre();void objet.offsetWidth}
+  b.disabled=true;b.classList.add('docking');b.classList.remove('guide8');
+  // Réécouter doit rester disponible tant que le second gant est dans le bac.
+  hush();place(objet,tx,ty);objet.classList.add('docking');
+  apart(220,()=>{
+   tailleEcran.disconnect();t.remove();sound('cloth');sparkle(objet,8);objet.remove();done()
+  })
+ }
+ bindMove(b,(cx,cy)=>{prendre();place(objet,cx,cy);t.classList.toggle('onAim',surCible(cx,cy))},
+  (cx,cy)=>{
+   if(surCible(cx,cy))poser();
+   else{retour();sound('tap');if(++essais===2)consigne(['cant'])}
+  },poser,()=>t.classList.add('showAim'),retour);
+ return ()=>{if(!b.disabled)guide(b,tx,ty,4600)}
+}
 function chambre(){
- tableau(20,'chambre');
- const suit=element(0,16,58,28,'Habiller Moka');
- moveTo(suit,51,55,()=>{sound('cloth');sparkle(suit);mettreTenue()},27);
+ const [tenue]=vestiaire9(0);
+ habiller9(tenue,51,55,27,mettreTenue)();
  consigne(['tenueSeule'])
 }
 function mettreTenue(){
- tableau(21,'gants');
- let hands=0;
- const glove='<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#0a3741" stroke-width="3.8" stroke-linejoin="round"><path fill="#116876" d="M28 66Q6 48 10 34C12 28 18 27 23 30L34 42 21 20Q18 7 28 8L44 29 41 13Q41 1 51 5L60 30 65 15Q71 5 78 15L76 40 85 34Q96 32 91 45L75 70 76 81 36 90Z"/><path fill="#f3b237" d="M27 72 77 63 82 82 35 93Z"/><path fill="none" stroke="#57bcb3" d="M32 53q10 8 24 6M49 32l-3-15M30 18l9 15"/></g></svg>';
- const both=[element(3,16,75,15,'Gant gauche',glove),element(3,84,75,15,'Gant droit',glove)];
- both[1].classList.add('miroir');
- both.forEach((g,j)=>{
-  moveTo(g,j?69:34,46,()=>{
-    sound('cloth');sparkle(g,7);place(g,j?69:34,46,12);g.classList.remove('activeObj');g.disabled=true;
-    if(++hands===2)cape();
-    else if(!both[1-j].classList.contains('docking'))guide(both[1-j],j?34:69,46,3750)
-  },17,true)
- });
- guide(both[0],34,46,4600);consigne(['glove'])
+ const gants=vestiaire9(1);
+ let mains=0;
+ const montrer=gants.map((g,j)=>habiller9(g,j?69:34,46,16,()=>{
+  if(++mains===2)cape();else montrer[1-j]()
+ },true));
+ montrer[0]();consigne(['glove'])
 }
 function cape(){
- const cape=element(1,17,68,26,'Attacher la cape');
- moveTo(cape,52,43,()=>{
-  bye(cape,()=>{mat.dress=true;tableau(mat.early===2?29:3,'prêt');sound('ready');recit([mat.early===2?'quick':'ready'],dejeuner)},220)
- },21);
+ const [cape]=vestiaire9(2);
+ habiller9(cape,52,43,21,()=>{
+  mat.dress=true;tableau(3,'prêt');sound('ready');recit([mat.early===2?'quick':'ready'],dejeuner)
+ })();
  consigne(['cape'])
 }
+function cuisine9(key){
+ const numero=key==='torchon'?30:mat.early===2?29:28;
+ tableau(numero,key);
+ const espace=$('.rum');
+ espace.innerHTML='<div class="repas9">'+art(numero)+'<div class="table9" aria-hidden="true">'+art(28)+'</div></div>';
+ scene=stage=espace.firstElementChild
+}
+function bol9(plein=false){
+ const bol=element(4,40,73,76,false);
+ bol.classList.add('bowl');
+ bol.insertAdjacentHTML('beforeend','<div class="interieur9"><div class="surface9"></div><div class="trait9"></div></div>');
+ niveau9(bol,plein?1:0);return bol
+}
+function niveau9(bol,niveau){
+ bol.style.setProperty('--niveau9',niveau);
+ bol.querySelector('.surface9').hidden=niveau===0
+}
 function dejeuner(){
- tableau(mat.early===2?29:28,'lait');
- const bowl=element(4,51,82,23,false);bowl.classList.add('bowl');
- const dairy=document.createElement('div');dairy.className='liquid';bowl.append(dairy);
- const jug=element(3,79,78,24,'Verser le lait');
- const dial=document.createElement('div');dial.className='jauge';
- dial.innerHTML='<div class="limite"></div><div class="rempli"></div><div class="trait"></div>';
- scene.append(dial);
- const aim=ring(51,76,23);
+ cuisine9('lait');
+ const bowl=bol9();
+ const jug=element(3,79,79,41,'Verser le lait');
+ jug.classList.add('pot9');
+ const aim=ring(40,68,31);
  let pouring=false,level=0,frame=0,last=0,alert=false,holding=false;
- const sync=()=>{
-  dial.style.setProperty('--level',level+'%');
-  dairy.style.setProperty('--lait',Math.min(1,level/63));
-  dial.classList.toggle('juste',level>=51&&level<98)
- };
  const animate=t=>{
   if(!pouring)return;
   if(!last)last=t;
-  level+=Math.min(350,t-last)/46;last=t;sync();
+  level+=Math.min(350,t-last)/46;last=t;niveau9(bowl,Math.min(1,level/100));
   if(!alert&&level>=51){
    alert=true;sound('bell');consigne([holding?'stopword':'stopNow'])
   }
@@ -158,17 +225,17 @@ function dejeuner(){
   frame=requestAnimationFrame(animate)
  };
  travaux.push(()=>cancelAnimationFrame(frame));
- function rest(){aim.classList.remove('showAim');jug.classList.remove('verse');place(jug,79,78)}
+ function rest(){aim.classList.remove('showAim');jug.classList.remove('verse');place(jug,79,79)}
  function complete(ok){
   if(locked)return;
   hush();repeat=null;locked=true;pouring=false;cancelAnimationFrame(frame);rest();
-  if(ok){sound('ready');sparkle(bowl);dial.remove();jug.remove();recit(['fine'],()=>{locked=false;manger(bowl)})}
+  if(ok){sound('ready');sparkle(bowl);bowl.querySelector('.trait9').remove();jug.remove();recit(['fine'],()=>{locked=false;manger(bowl)})}
   else {sound('boom');apart(140,nettoyer)}
  }
  function start(hold=false){
   if(pouring||locked)return;holding=hold;
   pouring=true;last=0;hush();aim.classList.remove('showAim');
-  place(jug,63.5,54);jug.classList.add('verse');
+  jug.classList.add('verse');
   tone(300,0,.32,.045,580);tone(283,.28,.32,.036,405);
   consigne([holding?'stop':'stopTap']);frame=requestAnimationFrame(animate)
  }
@@ -180,30 +247,32 @@ function dejeuner(){
  }
  function tap(){if(locked)return;if(pouring)stop();else start()}
  bindMove(jug,(x,y)=>{
-   if(!pouring){place(jug,x,y);if(Math.hypot(x-51,(y-76)*.6)<16)start(true)}
+   if(!pouring){
+    // Même si le doigt monte jusqu'au ruban, le pot reste au niveau de la table.
+    place(jug,Math.max(14,Math.min(86,x)),Math.max(61,Math.min(84,y)));
+    if(Math.hypot(x-40,(y-68)*.7)<22)start(true)
+   }
  },(x,y)=>{
    if(pouring&&level<8){holding=false;consigne(['stopTap']);return}
    if(pouring)stop();else rest()
  },tap,()=>{if(!pouring)aim.classList.add('showAim')},()=>{if(pouring)stop();else rest()});
  scene.addEventListener('click',e=>{if(pouring&&!e.target.closest('button'))stop()});
 
- guide(jug,51,70,4850);consigne(['pour','milkhelp'])
+ guide(jug,40,68,4850);consigne(['pour'])
 }
 function nettoyer(){
- tableau(30,'torchon');
- const stains=[[25,84],[52,82],[78,84]].map(([x,y])=>{
+ cuisine9('torchon');
+ const stains=[[23,67],[50,64],[77,67]].map(([x,y])=>{
   const d=element(0,x,y,17,'Essuyer la tache de lait','<svg viewBox="0 0 120 86"><path fill="#fff8df" stroke="#e9c9ad" stroke-width="2" d="M15 54Q-7 29 23 27Q35 13 61 24Q86 1 91 30Q126 24 110 50Q89 60 79 56Q69 82 49 65Q30 76 15 54Z"/><ellipse cx="46" cy="39" rx="18" ry="5" fill="#ffffff"/></svg>');
   d.classList.add('tache');return {x,y,d}
  });
- const towel=element(6,15,53,21,'Frotter avec le torchon');let count=0;
+ const towel=element(6,50,84,31,'Frotter avec le torchon');towel.classList.add('ustensile9');let count=0;
  function wipe(s){
   if(s.off||locked)return;s.off=true;s.d.disabled=true;s.d.classList.add('efface');sound('cloth');sparkle(s.d,6);
   if(++count===3){
-   locked=true;recit(['wiped'],()=>{
-    tableau(mat.early===2?29:28,'cuillère');
-    const bowl=element(4,51,82,23,false);bowl.classList.add('bowl');
-    bowl.insertAdjacentHTML('beforeend','<div class="liquid" style="--lait:1"></div>');manger(bowl)
-   })
+   // Le gros plan de Moka doit déjà montrer la table propre.
+   cuisine9('cuillère');locked=true;
+   recit(['wiped'],()=>{locked=false;manger(bol9(true))})
   }
  }
  stains.forEach(s=>bindMove(s.d,rub,rub,()=>rub(s.x,s.y),()=>rub(s.x,s.y)));
@@ -212,19 +281,21 @@ function nettoyer(){
    scene.setPointerCapture(e.pointerId);rub(...point(e))
  });
  scene.addEventListener('pointermove',e=>{if(scene.hasPointerCapture(e.pointerId))rub(...point(e))});
- function rub(x,y){if(locked)return;place(towel,Math.min(92,Math.max(8,x)),Math.min(89,Math.max(10,y)));stains.forEach(s=>{if(Math.hypot(s.x-x,(s.y-y)*.6)<14)wipe(s)})}
+ function rub(x,y){if(locked)return;place(towel,Math.min(92,Math.max(8,x)),Math.min(86,Math.max(57,y)));stains.forEach(s=>{if(Math.hypot(s.x-x,(s.y-y)*.6)<14)wipe(s)})}
  function one(){const s=stains.find(s=>!s.off);if(s)rub(s.x,s.y)}
- bindMove(towel,rub,rub,one);guide(towel,76,78,4200);
+ bindMove(towel,rub,rub,one);guide(towel,23,67,4200);
  consigne(['splash','tip'])
 }
 function manger(bowl){
  scene.querySelector('.aim')?.remove();
+ bowl.querySelector('.trait9')?.remove();
  let count=0;
  function fork(){
-  const spoon=element(5,60,74,20,'Donner une cuillère à Moka');
-  moveTo(spoon,56,mat.early===2?50:48,()=>{
+  const spoon=element(5,79,80,31,'Donner une cuillère à Moka');
+  spoon.classList.add('ustensile9');
+  moveTo(spoon,56,38,()=>{
    tone(420,0,.23,.04,128);sparkle(spoon,7);spoon.remove();count++;
-   const dairy=bowl.querySelector('.liquid');dairy.style.setProperty('--lait',count===1?.54:0);
+   niveau9(bowl,count===1?.35:0);
    if(count<2)fork();else{
      locked=true;mat.ate=true;hush();repeat=null;apart(360,()=>mat.early===2?cartable():constructionApres())
    }
@@ -243,8 +314,8 @@ function orage(){
 function cartable(){
  const late=mat.early===2;
  tableau(late?6:3,'cartable');
- const b=element(7,late?38:81,73,25,'Mettre le cartable');
- moveTo(b,late?68:48,57,()=>bye(b,quai),23);
+ const b=element(7,50,82,24,'Mettre le cartable');
+ moveTo(b,50,52,()=>bye(b,quai),23);
  consigne([late?'mustgo':'bagcall','bag'])
 }
 function sirene(){
@@ -253,7 +324,7 @@ function sirene(){
 function quai(){
  const missed=mat.early===2;
  tableau(39,'quai');
- const bat=element(8,mat.early?60:43,59,31,missed?false:'Monter dans le bateau');
+ const bat=element(8,mat.early?60:43,61,40,missed?false:'Monter dans le bateau');
  bat.classList.add('bateau');
  if(missed){
    sirene();bat.classList.add('parti');recit(['miss'],()=>{
@@ -266,8 +337,7 @@ function quai(){
  }
 }
 function clocheDuPort(){
- const bell=element(0,90,17,13,'Faire sonner la cloche',
- '<svg viewBox="0 0 90 92" aria-hidden="true"><g stroke="#794124" stroke-width="4" fill="#ffb31f"><circle cx="45" cy="14" r="9"/><circle cx="45" cy="74" r="11"/><path d="M12 69C27 61 12 17 45 17S64 56 78 69Z"/><rect x="7" y="65" width="76" height="10" rx="5" fill="#ffdf64"/><path d="M30 50 Q29 29 42 27" stroke="#fff299" stroke-width="7" fill="none" stroke-linecap="round"/></g></svg>');
+ const bell=cibleCloche();
  action(bell,()=>{
    sound('bell');sparkle(bell,21);sirene();bell.classList.add('sonne');
    bell.disabled=true;finMatin('capJoie')

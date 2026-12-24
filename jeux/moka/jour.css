@@ -29,16 +29,8 @@ button.thing{padding:0;background:none;color:var(--ink);border:0}
 @keyframes tonnerre{0%,12%,34%,100%{translate:none}8%,25%{translate:-.6cqw .15cqw}17%,29%{translate:.5cqw -.15cqw}}
 .grondement .decor{animation:tonnerre 1s ease-out;scale:1.015}
 .bowl{z-index:2}
-.liquid{opacity:var(--lait,0);background:radial-gradient(ellipse at 50% 30%,#fffde9,#fff6c4 91%);width:70%;height:25%;left:13%;position:absolute;top:24%;border-radius:50%;transform:scale(calc(.72 + var(--lait,0) * .28));box-shadow:inset 0 2px 3px #e6b869,0 2px 6px #2c201650}
 .thing.verse{rotate:-57deg;animation:none;z-index:9;scale:.92;transition:none}
-.jeu:has(.verse):after{content:'';position:absolute;left:54.4%;width:1.55%;top:calc(53% + 2cqw);bottom:calc(18% + 3.9cqw);border-radius:1em;background:linear-gradient(to right,#ffe195,#fffde8 26%,#fffdf4 68%,#ffdfa6);transform-origin:top;animation:coule .35s ease-in-out infinite alternate;pointer-events:none;z-index:5}
 @keyframes coule{from{scale:.68 1}to{scale:1 .96}}
-.jauge{position:absolute;bottom:11%;left:29%;height:39%;width:clamp(26px,4.4cqw,55px);border:clamp(3px,.45cqw,6px) solid #fff4cf;background:#134b54ea;box-shadow:0 3px 0 #935125,0 6px 13px #4123115c;border-radius:22px;z-index:7;cursor:pointer}
-.limite,.rempli,.trait{position:absolute;left:0;right:0}
-.limite{bottom:51%;height:44%;border-radius:20px 20px 0 0;background:#6ec78f85}
-.rempli{bottom:0;height:var(--level,0%);border-radius:6px 6px 16px 16px;background:linear-gradient(90deg,#ffdfa4,#fffded,#ffdf94)}
-.trait{bottom:51%;left:-46%;right:-46%;border-radius:40px;height:13%;min-height:8px;box-shadow:0 2px 0 #af672d;background:#ffd52f;border:2px solid #ffffb3}
-.juste{box-shadow:0 0 0 6px #ffdc39,0 0 30px #fff8ae}
 .thing.tache{filter:drop-shadow(0 3px 7px #c78446aa)}
 .efface{opacity:0;scale:.45;pointer-events:none}
 .thing.bateau{animation:houle 2s infinite ease-in-out alternate;filter:drop-shadow(0 5px 2px #094e65aa)}

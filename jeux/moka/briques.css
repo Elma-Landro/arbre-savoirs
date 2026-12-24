@@ -23,7 +23,7 @@
  animation:viseTour 1.45s ease-in-out infinite
 }
 @keyframes viseTour{50%{translate:0 -6px}}
-/* Pictogramme de but, sans texte ou décompte. */
+/* Le nuage marque le but. La réserve n'apparaît qu'après le petit déjeuner. */
 .nuageTour{
  position:absolute;left:50%;translate:-50% 0;top:var(--outilsY);
  width:clamp(83px,min(30cqw,22cqh),180px);aspect-ratio:1.75;
@@ -56,14 +56,16 @@
 }
 .recommencerTour.enAppui .appuiTour{stroke-dashoffset:0;transition:stroke-dashoffset 950ms linear}
 .retirerBloc{top:calc(var(--outilsY) + var(--hauteurOutil) + 12px)}
-.pivotBrique,.cheminsTour{right:max(16px,env(safe-area-inset-right))}
-.pivotBrique svg{width:80%;height:80%}
-.pivotBrique span{
- position:absolute;width:25%;height:20%;background:var(--teinte);
- border:1.5px solid #123b41;border-radius:2px;box-shadow:inset 0 2px #ffffff90;
- rotate:20deg;transition:rotate .2s
+.reserveTour,.cheminsTour{right:max(16px,env(safe-area-inset-right))}
+.reserveTour{
+ position:absolute;top:var(--outilsY);width:clamp(74px,min(27cqw,22cqh),163px);
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(3px,.9cqw,6px);
+ padding:clamp(4px,1.3cqw,9px);background:#fff7e2;border:3px solid #12686a;
+ border-radius:clamp(13px,3.8cqw,24px);box-shadow:0 3px #08536057;pointer-events:none
 }
-.pivotBrique:active span{rotate:110deg}
+.reserveTour svg{width:100%;display:block}
+.reserveTour svg>g{transition:opacity .2s}
+.reserveTour .vide>g{opacity:0}
 .cheminsTour{top:max(14px,env(safe-area-inset-top));background:#e54e1e;border-color:#fff5da;color:white}
 .jour[data-scene="atelier"] .bande{display:none}
 .tiroir{
@@ -78,11 +80,19 @@
  border:clamp(3px,.55cqw,5px) solid #b66c26;
  box-shadow:inset 0 2px 2px #a3541e28;transform:none!important;transition:background .18s
 }
-.pieceBac svg{position:absolute;inset:5% 7%;width:86%;height:90%;filter:drop-shadow(1px 3px 1.5px #68391345)}
+.pieceBac>svg{position:absolute;inset:5% 7%;width:86%;height:90%;filter:drop-shadow(1px 3px 1.5px #68391345)}
 .pieceBac[aria-pressed=true]:enabled{
  background:#fffbef;border-color:#126864;box-shadow:0 0 0 2px #126864
 }
-.pieceBac:active svg{scale:.94}
+.pieceBac:active>svg{scale:.94}
+.repereRotation{
+ position:absolute;top:-9px;right:-8px;display:grid;place-items:center;pointer-events:none;
+ width:clamp(26px,min(8.5cqw,6.6cqh),46px);aspect-ratio:1;border-radius:50%;
+ border:3px solid #fff7e2;background:#126864;color:#fff7e2;box-shadow:0 2px 3px #77411952
+}
+.repereRotation svg{width:80%}
+.repereRotation.tourne svg{animation:tourneBrique .28s ease-out}
+@keyframes tourneBrique{from{rotate:-90deg}to{rotate:0deg}}
 .pauseBriques button{cursor:default}
 .emportee{
  position:fixed;pointer-events:none;filter:drop-shadow(0 6px 6px #1534396b);
@@ -109,13 +119,7 @@
 .fondChoixTour{
  position:absolute;inset:0 0 calc(var(--hauteurCarte) + var(--basCarte) - 36px);
  container-type:size;overflow:hidden;
- mask-image:linear-gradient(transparent 0,#000 24%,#000 85%,transparent)
-}
-.fondChoixTour .art{
- position:absolute;top:42px;width:max(100cqw,min(130cqw,calc(175cqh - 74px)));
- height:max(calc(100cqh - 42px),56.25cqw);left:var(--pos);
- transform:translateX(calc(-1 * var(--pos)));background-size:201.1% 201.4%;
- mask-image:linear-gradient(transparent 0,#000 17%)
+ mask-image:linear-gradient(#000 calc(100% - 36px),transparent)
 }
 .cartesTour{
  grid-template-rows:minmax(0,1fr);position:absolute;bottom:var(--basCarte);left:50%;translate:-50% 0;
@@ -140,8 +144,6 @@
  .carteTour>span:last-child{padding:0 7%;min-height:2.1em}
 }
 @container(min-aspect-ratio:6/5){
- .fondChoixTour .art{top:6%;transform:translateX(-50%);left:50%;height:max(94cqh,51cqw);width:max(100cqw,154cqh)}
- .fondChoixTour{mask-image:linear-gradient(#000c,#000 20%,#000 85%,transparent)}
  .choixTour{--hauteurCarte:clamp(104px,28cqh,182px);--basCarte:clamp(26px,9cqh,64px)}
  .cartesTour{width:min(90%,150cqh,730px)}
 }

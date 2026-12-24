@@ -54,28 +54,19 @@
 .jour{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,3fr) minmax(0,1fr)}
 .rum{grid-area:1/1;min-height:0;position:relative;container-type:size;isolation:isolate}
 .plateau{position:relative;width:100%;height:100%;isolation:isolate;container-type:size;overflow:hidden;background:#134f54}
-.decor,.jeu,.fond8{position:absolute;inset:0;overflow:hidden}
-.decor,.fond8{container-type:size;pointer-events:none}
-.plateau>.fond8{filter:blur(17px);scale:1.12;opacity:.56}
-.plateau>.decor{top:auto;height:min(100%,97cqw);mask-image:linear-gradient(transparent,#000 15%,#000)}
-.plateau:after{content:'';position:absolute;inset:0;background:linear-gradient(#0b444ced,#0b444c7a 16%,transparent 40%);pointer-events:none}
+.decor,.jeu{position:absolute;inset:0;overflow:hidden}
+.decor{container-type:size;pointer-events:none}
 .jeu{z-index:2;touch-action:none}
-/* Associer les points de contact aux coordonnées originales des tableaux jouables. */
-.plateau:has(.jeu>.thing)>.decor,.plateau:has(.jeu>.thing)>.jeu{
- inset:auto auto 0 50%;translate:-50% 0;width:min(100cqw,177.78cqh);height:min(100cqh,80cqw);overflow:visible
+.plateau>.decor>.art{
+ --w:max(100cqw,177.78cqh);--h:max(100cqh,56.25cqw);
+ width:var(--w);height:var(--h);left:0;top:0;
+ transform:translate(clamp(100cqw - var(--w),50cqw - var(--w)*var(--centre,.5),0px),calc((100cqh - var(--h))*var(--vertical,.45)));
+ transition:transform .6s ease-in-out
 }
-section.jour[data-scene="chambre"] .plateau>.decor,section.jour[data-scene="gants"] .plateau>.decor,section.jour[data-scene="lait"] .plateau>.decor,section.jour[data-scene="torchon"] .plateau>.decor,section.jour[data-scene="cuillère"] .plateau>.decor,section.jour[data-scene="cartable"] .plateau>.decor{width:min(120cqw,177.78cqh)}
-.jour:is([data-scene="capitaine"],[data-scene="voitures"],[data-scene="marche"],[data-scene="éclair"],[data-scene="quai"]) .plateau:has(.jeu>.thing)>.decor{width:min(119cqw,177.78cqh)}
-.jour:is([data-scene="capitaine"],[data-scene="voitures"],[data-scene="marche"],[data-scene="éclair"],[data-scene="quai"]) .plateau:has(.jeu>.thing)>:is(.jeu,.decor){height:min(100cqh,82cqw);bottom:0}
-.plateau:has(.jeu>.thing)>.decor{mask-image:linear-gradient(transparent,#000 13%);overflow:hidden}
-.plateau:has(.jeu>.thing)>.decor .art{inset:0;transform:none;width:100%;height:100%}
-.plateau:has(.jeu>.thing)>.jeu .thing:is(button){min-width:48px;min-height:48px}
-[data-scene="pardon"] .plateau>.decor,[data-scene="orage"] .plateau>.decor,[data-scene="montre"] .plateau>.decor,[data-scene="demande"] .plateau>.decor,[data-scene="habillage"] .plateau>.decor{height:min(100%,91cqw)}
-.jour:is([data-scene="demande"],[data-scene="habillage"],[data-scene="montre"],[data-scene="orage"],[data-scene="refuse"],[data-scene="goggles"],[data-scene="cape"],[data-scene="limit"],[data-scene="insist"],[data-scene="talk"],[data-scene="withmum"],[data-scene="voice"],[data-scene="sorry"]) .plateau>.decor{height:min(100%,86cqw)}
-.plateau:has(.autre8 .cartes8)>.decor{top:0;bottom:auto;height:70%;mask-image:linear-gradient(transparent,#000 17%,#000 85%,transparent);transition:height .3s ease-out}
-.plateau:has(.autre8 .cartes8)>.decor .art{top:max(48px,12cqh);width:max(100cqw,131cqh);height:max(56.24cqw,82cqh);transform:translateX(calc(-1 * var(--pos)));mask-image:linear-gradient(transparent,#000 14%)}
-.plateau:has(.autre8 .cartes8)>.fond8{opacity:.13}
+.plateau>.jeu button.thing{min-width:48px;min-height:48px}
 .plateau>.decor .art+.art{animation:ouvrir .42s ease-in-out}
+.sortie8.jour{background:transparent}
+.sortie8 :is(.cartes8,.cartesTour,.titreScene8,.nomFin,.titrePlan){visibility:hidden}
 .lecteur{--taille:clamp(76px,min(22vw,13vh),137px);--gauche:max(5.1vw,16px,env(safe-area-inset-left));--droite:max(5vw,16px,env(safe-area-inset-right));--nom:#0c5859;--nomTexte:#fff9de;grid-area:2/1;position:relative;z-index:6;border-radius:clamp(23px,7vw,42px) clamp(23px,7vw,42px) 0 0;background:var(--creme);box-shadow:0 -4px 0 #e8ab57;isolation:isolate}
 .lecteur[data-role="8"]{--nom:#ffbf3d;--nomTexte:#123b41}
 .lecteur[data-role="10"]{--nom:#882843}
@@ -95,7 +86,6 @@ section.jour[data-scene="chambre"] .plateau>.decor,section.jour[data-scene="gant
 @media(orientation:landscape){
  .lecteur{--gauche:3vw;--droite:3vw;--taille:clamp(60px,12vh,113px)}
  .lecteur :is(#subtitle,[data-ancien=subtitle]){top:calc(var(--taille)*.5 + 2px)}
- .plateau>.decor{mask-image:none}
 }
 @media(max-height:570px){
  .lecteur{--taille:60px;--gauche:14px;--droite:14px}
@@ -108,10 +98,10 @@ section.jour[data-scene="chambre"] .plateau>.decor,section.jour[data-scene="gant
 
 .visage8{position:absolute;inset:0;overflow:hidden;border-radius:50%}
 .visage8 .art{transform:none;left:var(--g);top:var(--h);width:400%;height:225%}
-.jour:is([data-scene="capitaine"],[data-scene="voitures"],[data-scene="marche"],[data-scene="éclair"],[data-scene="quai"]) .plateau:has(.jeu>.thing)>.decor{mask-image:linear-gradient(transparent,#000 17%)}
-@media (orientation:portrait){
- .plateau>.fond8{opacity:.52;filter:blur(19px)}
- .plateau:after{background:linear-gradient(#0b444ced,#0b444c73 20%,transparent 42%)}
+.suite8 .anneau9{
+ position:absolute;inset:-12%;width:124%;height:124%;transform:rotate(-90deg);
+ stroke:#ee8a24;stroke-width:4;fill:none;stroke-dasharray:100;stroke-dashoffset:100;
+ border-radius:50%;box-shadow:inset 0 0 0 5px #efb85870
 }
-
-.jour:is([data-scene="demande"],[data-scene="habillage"],[data-scene="montre"],[data-scene="orage"],[data-scene="refuse"],[data-scene="goggles"]) .plateau>.decor .art{width:max(100cqw,153cqh)}
+.decompte9 .anneau9{animation:uneSeconde9 1s linear forwards}
+@keyframes uneSeconde9{to{stroke-dashoffset:0}}

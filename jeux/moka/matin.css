@@ -1,7 +1,10 @@
-/* Le temps de la matinée est représenté par la traversée. */
-.bande{position:absolute;z-index:4;right:var(--bord);top:var(--haut);width:min(67vw,41vh,490px);height:var(--bouton);pointer-events:none;transition:opacity .45s 1.1s}
+/* Le quai reste à gauche. La traversée suit la pose des briques. */
+.bande{position:absolute;z-index:4;right:var(--bord);top:var(--haut);width:min(67vw,41vh,490px);height:var(--bouton);pointer-events:none;transition:opacity .38s .86s}
 .bande:empty{display:none}
 .mer8{position:absolute;inset:0;isolation:isolate;overflow:hidden;container-type:size;border-radius:99px;background:#128898;box-shadow:0 4px #073a42;border:3px solid var(--creme)}
 .mer8 .art{width:100%;height:auto;aspect-ratio:1.78;top:66%;transform:translate(-30%,-66%)}
-.mer8 .objet{position:absolute;left:var(--merX);top:49%;translate:-50% -50%;width:115cqh;scale:var(--merS);transform-origin:center 85%;filter:drop-shadow(0 1px 1px #07363a);transition:left 1s ease-in-out,scale 1s ease-in-out}
+.mer8:before{content:'';position:absolute;z-index:1;left:23%;width:calc(var(--merX) - 25%);bottom:21%;border-bottom:3px dotted #fffcdfdc;transition:width .52s ease-in-out}
+.mer8 .objet{position:absolute;z-index:2;left:var(--merX);top:46%;translate:-50% -50%;width:117cqh;scale:var(--merS);transform:scaleX(-1);transform-origin:center 85%;filter:drop-shadow(0 1px 1px #07363a);transition:left .52s ease-in-out,scale .52s ease-in-out}
 .bande.partie8{opacity:0}
+.partie8 .mer8 .objet{transform:none;transition-duration:.95s}
+.partie8 .mer8:before{transition-duration:.95s}

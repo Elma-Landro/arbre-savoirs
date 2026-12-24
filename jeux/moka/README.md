@@ -18,7 +18,7 @@ Ouvrir [le jeu dans le navigateur](http://127.0.0.1:8000/) et arrêter le serveu
 
 ## Reconnaître le moment de jouer
 
-Quand le panneau est crème, écouter le personnage puis toucher la flèche **Continuer**. Sur le panneau jaune, la main et **À toi !** invitent à agir directement dans la scène. Les pastilles du menu correspondent aux fins découvertes sur ce navigateur. Si le stockage local est bloqué, elles restent visibles pendant la session.
+Quand le panneau est crème, le cadrage suit la personne qui parle. Une fois la voix terminée, un anneau se remplit en une seconde, puis le récit continue. La flèche permet de passer plus vite. **Réécouter** relance la réplique et annule le décompte en cours. Quand le panneau est jaune, la main et **À toi !** indiquent que le jeu attend un geste. Les pastilles du menu correspondent aux fins découvertes sur ce navigateur. Si le stockage local est bloqué, elles restent visibles pendant la session.
 
 ## Les trois aventures
 
@@ -28,23 +28,25 @@ Quand le panneau est crème, écouter le personnage puis toucher la flèche **Co
 
 ### Les chemins du matin
 
-Choisir une brique en bas de l’écran et la faire glisser à l’endroit voulu sur le socle. On peut aussi toucher une brique, puis toucher l’endroit où la poser. La flèche ronde fait tourner la pièce sélectionnée. Les quatre premières briques permettent de découvrir le jeu.
+Choisir une brique en bas de l’écran et la faire glisser à l’endroit voulu sur le socle. On peut aussi toucher une brique, puis toucher l’endroit où la poser. Toucher de nouveau la brique sélectionnée la fait tourner. Les quatre premières briques permettent de découvrir le jeu.
 
-Maman arrive et demande à Moka de s’habiller. Deux cartes permettent de répondre. **Je m’habille** envoie dans la chambre. **Je joue encore** redonne la main pour placer une brique. Maintenir la flèche de gauche pendant environ une seconde recommence uniquement la phase de construction en cours. Si Moka poursuit sa construction, Maman lui indique l’heure sur sa montre. Le bateau s’éloigne à mesure que Moka ajoute des briques en pyjama.
+Maman arrive et demande à Moka de s’habiller. Deux cartes permettent de répondre. **Je m’habille** envoie dans la chambre. **Je joue encore** redonne la main pour placer une brique. Maintenir la flèche de gauche pendant environ une seconde recommence uniquement la phase de construction en cours. Si Moka poursuit sa construction, Maman lui indique l’heure sur sa montre. Le bateau vient du large. À chaque brique posée, il approche du quai. Si Moka a le temps de jouer après le repas, les six cases en haut montrent les briques restantes. Si la famille est en retard, on voit le bateau repartir sans elle.
 
-Après la traversée ou la marche, le médaillon de Moka s’illumine. Toucher son éclair ouvre la carte des chemins du matin. Le jeu raconte le trajet en orange avant d’ouvrir les autres possibilités.
+Prendre la tenue dans le bac du bas, puis les deux gants et la cape. On peut toucher chaque objet ou le faire glisser sur Moka. À table, toucher le pot et le toucher de nouveau au trait jaune, ou le déplacer sur le bol puis le lâcher au trait. Dans les deux autres aventures, la plume et les coussins se prennent aussi en bas.
 
-Toucher la roue, la voiture ou les empreintes pour entendre une autre histoire. On peut en écouter plusieurs. Pour changer de décision, toucher une seule fois un éclair. Le retour est immédiat. Le soleil permet de reprendre depuis le début.
+Après la traversée ou la marche, le médaillon de Moka s’illumine. Toucher son éclair ouvre la carte des chemins du matin. Le trajet apparaît en orange. La carte fonctionne dès son ouverture, y compris pendant le récit.
+
+Toucher la barre, la voiture ou les empreintes pour entendre une autre histoire. On peut en écouter plusieurs. Pour changer de décision, toucher une seule fois un éclair. Le retour est immédiat. Le soleil permet de reprendre depuis le début.
 
 - **Soleil** — reprendre au réveil.
 - **Maman** — revenir à la première demande.
 - **Montre** — reprendre après une brique supplémentaire en pyjama, quand Maman prévient que le bateau va partir.
 
-En revenant à la demande de Maman ou à sa montre, on retrouve la tour et le tiroir de pièces du moment choisi. Si on s’était habillé tout de suite, choisir la montre permet d’essayer ce qui se serait passé avec une brique de plus, posée au milieu de la tour.
+En revenant à la demande de Maman ou à sa montre, on retrouve la tour et le tiroir de pièces du moment choisi. Seuls les moments vécus depuis le réveil portent un éclair. Pour découvrir le choix de la montre, revenir à la demande de Maman et ajouter une brique en pyjama. Le soleil efface les souvenirs de cette matinée et conserve les fins découvertes.
 
 ### Après l’école
 
-Sur la carte, le bouton en forme de briques permet de retrouver la tour pour continuer à la construire librement. Le signe moins enlève la dernière brique. La flèche ronde à droite fait pivoter la pièce sélectionnée. La flèche orange ramène à la carte. Le jeu libre prend une copie de la construction du matin pour laisser les souvenirs intacts.
+Sur la carte, le bouton en forme de briques permet de retrouver la tour pour continuer à la construire librement. Le signe moins enlève la dernière brique. Toucher de nouveau la pièce sélectionnée la fait pivoter. La flèche orange ramène à la carte. Le jeu libre prend une copie de la construction du matin pour laisser les souvenirs intacts.
 
 ### Vérifier les trois matins
 
@@ -70,13 +72,13 @@ Pour vérifier le nettoyage de la table, laisser déborder le lait et passer le 
 | [interface8.js](interface8.js), [interface8.css](interface8.css) | Menu, découvertes locales, portraits, consignes, dialogues, préchargement et fondus |
 | [tour8.js](tour8.js) | Appel de Maman, choix et reprise de la tour après le repas |
 | [autres8.js](autres8.js), [autres8.css](autres8.css) | Scénarios de la cape, de la plume et des coussins |
-| [jour.js](jour.js), [jour.css](jour.css) | Premier matin, gestes et conséquences. Commencer par `departMatin` et `chambre` |
+| [jour.js](jour.js), [jour.css](jour.css), [bac9.css](bac9.css) | Premier matin, gestes et conséquences. Commencer par `departMatin` et `chambre` |
 | [pouvoir.js](pouvoir.js), [pouvoir.css](pouvoir.css) | Barre, hublot, découverte du pouvoir, carte racontée et retour en un appui |
 | [briques.js](briques.js), [briques.css](briques.css) | Formes, rotation et placement des briques, construction de la tour et atelier libre |
 | [lecture.js](lecture.js), [voix.js](voix.js) | Lecture, sous-titres et dialogues français avec leurs MP3 |
 | Fichiers WebP et SVG | Décors, personnages, objets et icônes. Les images en grille sont cadrées par le code et les styles |
 
-Avec Node.js, lancer `node outils/test-rails.cjs` pour contrôler les tracés, les retours et le nombre de briques sur les trois parcours. Lancer `node outils/tour.cjs` pour contrôler les formes, les rotations, la pose, le retrait, les souvenirs et les trois durées de jeu après le repas.
+Avec Node.js, lancer `node outils/lecture.cjs` pour contrôler l’attente après la voix, les réécoutes, les commandes concurrentes et l’approche du bateau sur chaque trajet. Lancer `node outils/test-rails.cjs` pour contrôler les tracés, les retours et le nombre de briques sur les trois parcours. Lancer `node outils/tour.cjs` pour contrôler les formes, les rotations, la pose, le retrait, les souvenirs et les trois durées de jeu après le repas.
 
 Le [guide des voix](outils/README.md) explique comment extraire les textes et les enregistrements, remplacer une réplique puis remettre les sons dans le jeu.
 

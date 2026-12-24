@@ -3,6 +3,8 @@ import argparse
 import base64
 import json
 import re
+from shutil import copy2
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -32,6 +34,27 @@ def verifier(cle, ligne):
             isinstance(ligne[0], str) and ligne[0].strip() and
             isinstance(ligne[1], int)):
         raise ValueError(f"Texte ou rôle incorrect pour {cle}")
+
+
+def mettre_a_jour(pistes, secours):
+    """Préparer les deux fichiers avant le premier remplacement."""
+    with TemporaryDirectory(dir=RACINE) as dossier:
+        base = Path(dossier)
+        for cible, contenu in ((PISTES, pistes), (LECTURE, secours)):
+            # Le renommage seul peut réussir même sur un fichier en lecture seule.
+            if not cible.stat().st_mode & 0o222:
+                raise PermissionError(f"Fichier en lecture seule : {cible.name}")
+            pret = base / cible.name
+            pret.write_bytes(contenu)
+            pret.chmod(cible.stat().st_mode & 0o777)
+        original = base / "voix.avant"
+        copy2(PISTES, original)
+        (base / PISTES.name).replace(PISTES)
+        try:
+            (base / LECTURE.name).replace(LECTURE)
+        except OSError:
+            original.replace(PISTES)
+            raise
 
 
 def main():
@@ -74,8 +97,7 @@ def main():
         resultat[cle] = [*ligne, base64.b64encode(audio).decode("ascii")]
     paquet = encoder_pistes(resultat)
     secours = encoder_repli(lignes)
-    PISTES.write_bytes(paquet)
-    LECTURE.write_bytes(secours)
+    mettre_a_jour(paquet, secours)
     print(f"{len(resultat)} répliques intégrées dans voix.js et lecture.js")
 
 

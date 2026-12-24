@@ -105,12 +105,11 @@ function monterAtelier(el,t,{onPose,onRecommence,libre=false}){
   '<svg class="appuiTour" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" fill="none" stroke="currentColor" pathLength="100" stroke-width="5"/></svg></button>';
  const annuler='<button class="outilTour retirerBloc" aria-label="Enlever la dernière brique"><svg viewBox="0 0 32 32" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-width="5" d="M6 16H26"/></svg></button>';
  el.innerHTML=matiere()+'<div class="cielTour"><button class="socleBriques" aria-label="Poser la brique sur la tour"><svg class="batie" aria-hidden="true"></svg></button>'+
- nuage+retour+(libre?annuler:'')+
- '<button aria-label="Tourner la brique" class="outilTour pivotBrique">'+tourner+'<span aria-hidden="true"></span></button></div>'+
+ nuage+retour+(libre?annuler:'')+'</div>'+
  '<div class="tiroir">'+t.bac.map((_,j)=>'<button data-bac="'+j+'" class="pieceBac"></button>').join('')+'</div>';
  const cible=el.querySelector('.socleBriques'), plateau=el.querySelector('.batie');
  const but=el.querySelector('.nuageTour'), retourDebut=el.querySelector('.recommencerTour');
- const touches=[...el.querySelectorAll('.pieceBac')],pivot=el.querySelector('.pivotBrique'),retirer=el.querySelector('.retirerBloc');
+ const touches=[...el.querySelectorAll('.pieceBac')],retirer=el.querySelector('.retirerBloc');
  let actif=false,centre=4,doigt=null,suivi=null,geo=null,attente=0,drapeau=false,montre=false;
  let appui=null;
 
@@ -146,17 +145,19 @@ function monterAtelier(el,t,{onPose,onRecommence,libre=false}){
    plateau.setAttribute('viewBox','0 0 '+large+' '+haut);
    plateau.innerHTML='<g transform="translate('+x+' '+(sol+hauteur*pas*.8)+') scale('+pas/50+')">'+bois+objets+cibleColonne+'</g>';
  }
- function afficherBac(){
+ function afficherBac(pivote=false){
    touches.forEach((b,j)=>{
-     const p=t.bac[j];
-     b.setAttribute('aria-label','Brique '+plastiques[p.c][0]);
+     const p=t.bac[j],choisie=actif&&j===t.choix;
+     b.setAttribute('aria-label','Brique '+plastiques[p.c][0]+(choisie?', toucher pour la faire tourner':''));
      b.setAttribute('aria-pressed',String(j===t.choix));
-     b.innerHTML=miniatureBrique(p)
+     b.innerHTML=miniatureBrique(p)+(choisie?'<span class="repereRotation'+(pivote?' tourne':'')+'">'+tourner+'</span>':'')
    });
-   pivot.disabled=!actif;
-   pivot.style.setProperty('--teinte',plastiques[t.bac[t.choix].c][2]);
    retourDebut.disabled=!actif;
    if(retirer)retirer.disabled=!actif||!t.pieces.length
+ }
+ function faireTourner(){
+   const b=t.bac[t.choix];b.r=(b.r+1)%4;
+   tone(400,0,.11,.035,760);montre=true;afficherBac(true);tracer()
  }
  function finGeste(){doigt=null;suivi?.remove();suivi=null}
  // L'appui doit être continu. Un doigt qui glisse hors du bouton annule le geste.
@@ -231,14 +232,19 @@ function monterAtelier(el,t,{onPose,onRecommence,libre=false}){
    if(!actif||appui||doigt||!e.isPrimary||e.button>0||!geo)return;
    enableSound();
    const b=e.currentTarget;
-   doigt={id:e.pointerId,x:e.clientX,y:e.clientY,main:b,deBac:k!=null};
+   // Mémoriser la sélection avant l'appui. Un glisser ne tourne jamais la pièce.
+   doigt={id:e.pointerId,x:e.clientX,y:e.clientY,deBac:k!=null,choisie:k===t.choix};
    b.setPointerCapture(e.pointerId);
-   if(k!=null){t.choix=k;montre=true;afficherBac();tracer();tone(550,0,.066,.028,820)}
+   if(k!=null){
+     t.choix=k;montre=true;afficherBac();tracer();
+     if(!doigt.choisie)tone(550,0,.066,.028,820)
+   }
    else viser(e)
  }
+ const glisse=e=>Math.hypot(e.clientX-doigt.x,e.clientY-doigt.y)>8;
  function suivre(e){
    if(!doigt||e.pointerId!==doigt.id)return;
-   if(!suivi&&Math.hypot(e.clientX-doigt.x,e.clientY-doigt.y)>5){
+   if(!suivi&&glisse(e)){
      suivi=document.createElement('span');suivi.className='emportee';
      suivi.innerHTML=miniatureBrique(t.bac[t.choix]);
      const f=formeBrique(t.bac[t.choix]);
@@ -253,7 +259,8 @@ function monterAtelier(el,t,{onPose,onRecommence,libre=false}){
    if(!doigt||e.pointerId!==doigt.id)return;
    const r=cible.getBoundingClientRect();
    const valide=e.clientX>=r.left-10&&e.clientX<=r.right+10&&e.clientY>=r.top-10&&e.clientY<=r.bottom+10;
-   if((!doigt.deBac||suivi)&&valide){viser(e);finGeste();poser()}
+   if(doigt.choisie&&!suivi&&!glisse(e)){finGeste();faireTourner()}
+   else if((!doigt.deBac||suivi||glisse(e))&&valide){viser(e);finGeste();poser()}
    else {finGeste();tracer()}
  }
  for(const [k,b] of [...touches,cible].entries()){
@@ -261,19 +268,18 @@ function monterAtelier(el,t,{onPose,onRecommence,libre=false}){
    b.onpointerdown=e=>attraper(e,i);b.onpointermove=suivre;b.onpointerup=lacher;
    b.onpointercancel=b.onlostpointercapture=e=>{if(doigt?.id===e.pointerId){finGeste();tracer()}};
    b.onclick=e=>{
-     if(e.detail||!actif)return;
-     if(i===null)poser();else{t.choix=i;montre=true;afficherBac();tracer()}
+     // Clavier ou activation assistée. Les gestes ont déjà été traités au relâchement.
+     if(e.detail||e.pointerType||!actif||doigt||appui)return;
+     enableSound();
+     if(i===null)poser();
+     else if(i===t.choix)faireTourner();
+     else{t.choix=i;montre=true;afficherBac();tracer()}
    };
  }
  cible.onkeydown=e=>{
    if(['ArrowLeft','ArrowRight'].includes(e.key)){
      e.preventDefault();centre=Math.max(.5,Math.min(7.5,centre+(e.key==='ArrowRight'?1:-1)));montre=true;tracer()
    }
- };
- pivot.onclick=()=>{
-   if(!actif||doigt||appui)return;
-   const b=t.bac[t.choix];b.r=(b.r+1)%4;
-   tone(400,0,.11,.035,760);montre=true;afficherBac();tracer()
  };
  if(retirer)retirer.onclick=()=>{
    if(!actif||doigt||appui)return;

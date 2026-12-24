@@ -32,11 +32,24 @@ function proposer8(choix,boutons,consigne) {
   const cible=boutons.length===1 ? boutons[0] : boutons[indices.indexOf(cle)];
   cible8(cible||null);
  }
- agir8(lignes,()=>{if(boutons.length>1)cible8(null)},montrer,consigne||choix[0][1]);
+ agir8(lignes,()=>{
+  cible8(boutons.length===1?boutons[0]:null);
+  if(consigne)panneau8(true,12,consigne)
+ },montrer);
 }
 
 function page(key,pic,speaker,words,choices,opts={}) {
+ // Deux tours de parole dans le même dessin conservent le point de départ du panoramique.
+ const avant=view.querySelector('.jour');
+ const ancien=avant?.dataset.image===String(pic)?avant.querySelector('.plateau>.decor>.art'):null;
  tableau(pic,key);
+ if(ancien){
+  const image=stage.querySelector('.decor>.art');
+  image.style.setProperty('--centre',ancien.style.getPropertyValue('--centre')||.5);
+  image.style.setProperty('--vertical',ancien.style.getPropertyValue('--vertical')||.45);
+  void image.offsetWidth;
+  document.querySelector('.sortie8')?.remove()
+ }
  scene.classList.add('autre8');
  if(opts.name) titreScene8(opts.name);
  else if(state.chapter===2 && state.role) titreScene8(state.role===9?'Tu joues Papa':'Tu joues Maman', state.role);
@@ -58,7 +71,7 @@ function page(key,pic,speaker,words,choices,opts={}) {
  });
 }
 
-function dragItem([icon,label,x,y,index=0],act) {
+function dragItem([icon,label],act) {
  const zone=scene;
  const obj=document.createElement('button');
  const cible=document.createElement('div');
@@ -66,10 +79,12 @@ function dragItem([icon,label,x,y,index=0],act) {
  obj.className='objetLibre8';
  obj.setAttribute('aria-label',typo8('Toucher ou déplacer. '+label));
  obj.innerHTML=item(icon);
- zone.append(cible,obj);
+ const bac=document.createElement('div');
+ bac.className='tiroir bacObjet9';
+ zone.append(bac,cible,obj);
  let pid=null,px,py,moved=false,block=false;
  function reset(){
-  obj.style.left=x+'%';obj.style.top=y+'%';
+  obj.style.removeProperty('left');obj.style.removeProperty('top');
   cible.classList.remove('visible');obj.classList.remove('saisi');
  }
  reset();
@@ -91,13 +106,13 @@ function dragItem([icon,label,x,y,index=0],act) {
   block=true;
   const r=cible.getBoundingClientRect();
   if(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<r.width*.79){
-   cible.classList.remove('visible');act(index,e);
+   cible.classList.remove('visible');act(0,e);
   }else reset();
  };
  obj.onpointercancel=obj.onlostpointercapture=e=>{
   if(pid===e.pointerId){pid=null;reset()}
  };
- obj.onclick=e=>{if(!block||!e.detail)act(index,e);block=false};
+ obj.onclick=e=>{if(!block||!e.detail)act(0,e);block=false};
  return obj;
 }
 
@@ -130,9 +145,9 @@ function go(k){
  case 'withmum':
   p(8,10,'Je suis là. Tu as le droit d’être en colère. On garde nos pieds tout doux. Regarde, une plume !',[[6,'Essayer ensemble','feather','air']]);break;
  case 'feather':
-  p(10,8,'J’ouvre mes pattes… Je souffle doucement. Tu fais voler la plume avec moi ?',[[6,'Faire voler la plume',()=>floatFeather(power?'repair':'red'),'air']],{focus:42,mark:[6,'Faire voler la plume',22,54]});break;
+  p(10,8,'J’ouvre mes pattes… Je souffle doucement. Tu fais voler la plume avec moi ?',[[6,'Faire voler la plume',()=>floatFeather(power?'repair':'red'),'air']],{mark:[6,'Faire voler la plume']});break;
  case 'repair':
-  p(10,8,'Oups. J’ai fait voler les coussins. Pardon, Maman. Je vais les ramasser.',[[7,'Faire une tour','stack','cloth']],{mark:[7,'Ramasser les coussins',80,67]});break;
+  p(10,8,'Oups. J’ai fait voler les coussins. Pardon, Maman. Je vais les ramasser.',[[7,'Faire une tour','stack','cloth']],{mark:[7,'Faire une tour']});break;
  case 'red':
   p(11,10,'Ma cape reste sur mon dos. Hop, la tienne transporte les coussins ! On construit un phare pour la mouette ?',[[7,'Empiler les coussins','stack','cloth']]);break;
  case 'stack':
@@ -172,7 +187,8 @@ function floatFeather(next){
  const f=scene.querySelector('.objetLibre8');if(!f){go(next);return}
  hush();f.disabled=true;
  if(!f.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){go(next);return}
- const a=f.animate([{transform:'translate(0,0)'},{transform:'translate(45%,-75%) rotate(18deg)'},{transform:'translate(105%,-130%) rotate(-12deg)'},{transform:'translate(150%,-220%) rotate(42deg)',opacity:0}],{duration:1850,easing:'ease-in-out',fill:'forwards'});
+ f.classList.remove('guide8');
+ const a=f.animate([{transform:'translate(0,0)'},{transform:'translate(-40%,-70%) rotate(18deg)'},{transform:'translate(30%,-135%) rotate(-12deg)'},{transform:'translate(-55%,-230%) rotate(42deg)',opacity:0}],{duration:1450,easing:'ease-in-out',fill:'forwards'});
  a.onfinish=()=>go(next);cleanup=combine(cleanup,()=>a.cancel())
 }
 function combine(a,b){return ()=>{a?.();b()}}
@@ -184,6 +200,23 @@ function pillow(i,angle=0){
    '<path d="M28 34Q47 11 123 15M156 16L177 20" fill="none" stroke="'+light+'" stroke-width="7" stroke-linecap="round"/>'+
    '<g fill="#fff2c9" opacity=".92">'+[0,1,2,3,4].map(j=>'<circle r="6.8" cx="'+(29+j*40)+'" cy="'+(j%2?25:38)+'"/><circle r="5" cx="'+(42+j*37)+'" cy="'+(j%2?50:58)+'"/>').join('')+'</g>'+
    '<path d="M14 54Q103 81 206 53M18 37L24 40M201 33L194 39" stroke="'+dark+'" stroke-width="2.7" fill="none"/></svg>'
+}
+// Même principe que les briques. La touche simple reste possible.
+function glisserCoussin9(b,poser){
+ let copie=null;
+ const ranger=()=>{copie?.remove();copie=null;b.classList.remove('pris9');scene.classList.remove('depot9')};
+ function suivre(x,y){
+  if(!copie){
+   copie=b.querySelector('svg').cloneNode(true);
+   copie.classList.add('coussin9');scene.append(copie);
+   b.classList.add('pris9');scene.classList.add('depot9')
+  }
+  copie.style.left=x+'%';copie.style.top=y+'%'
+ }
+ bindMove(b,suivre,(x,y)=>{
+  ranger();
+  if(y<70&&x>=3&&x<=97)poser()
+ },poser,null,ranger)
 }
 function pile(next){
  const tower=next==='mumEnd';
@@ -202,6 +235,8 @@ function pile(next){
   const options=next==='respect'?colors.slice(0,2):[level,(level+1)%3];
   const choix=options.map(i=>[pillow(i),labels[i]]);
   const boutons=cartes8(choix,poser);
+  boutons[0].parentElement.classList.add('tiroir','bacCoussins9');
+  boutons.forEach((b,j)=>glisserCoussin9(b,()=>poser(j)));
   proposer8(choix,boutons,lines[level]);
   function poser(j){
    if(locked)return;
@@ -220,11 +255,7 @@ function pile(next){
     sound(level===3?'ready':'tap');
     boutons[0].parentElement.remove();
     if(level<3)refresh();
-    else{
-     const message=next==='respect'?'Tout est rangé !':next==='stationEnd'?'Tchou tchou !':'Tout là-haut !';
-     agir8([],null,null,message);
-     apart(950,()=>go(next));
-    }
+    else go(next);
    });
   }
  }

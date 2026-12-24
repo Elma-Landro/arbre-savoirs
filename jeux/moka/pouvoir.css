@@ -1,33 +1,35 @@
 /* Le rêve de la barre, dès le réveil. */
 [data-scene="rêve"] .decor .art:last-child{animation:ouvrir .5s both}
-[data-scene="rêve"] .decor:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 54% 46%,transparent 44%,#fff5ce80 78%,#fff0c4 100%);box-shadow:inset 0 0 4cqw 2cqw #fff1be99}
 [data-scene="réveil"] .decor .art:last-child{animation:ouvrir .5s both}
 [data-scene="quai"] .thing.bateau:after{content:'';position:absolute;bottom:10%;left:0;width:99%;height:5%;border-radius:50%;background:#c9ffff8a;box-shadow:-1cqw 0 1cqw #faffea80,0 .6cqh .4cqh #0c7487a1;z-index:-1}
 [data-scene="quai"] .bateau.parti:after{width:128%;left:-30%}
 [data-scene="quai"] .thing.bateau{filter:drop-shadow(0 3px 1px #0e647895)}
-.barreDuBateau{z-index:5;touch-action:none;border-radius:50%;filter:drop-shadow(0 2px 3px #56270899)}
-.barreDuBateau:not(:disabled) svg{filter:drop-shadow(0 0 3px #ffec92) drop-shadow(0 0 6px #fff3a8)}
-.barreDuBateau:not(:disabled):before{content:'';position:absolute;width:82%;aspect-ratio:1;border:clamp(2px,.55cqw,6px) dashed #fffadb;border-radius:50%;animation:barreTour 12s linear infinite}
-@keyframes barreTour{to{rotate:1turn}}
-.virement .decor .art{animation:virer .95s both;transform-origin:50% 70%}
-@keyframes virer{0%,100%{rotate:0deg;scale:1}55%{scale:1.04;rotate:-2deg}}
-.thing.hublot,.thing.eclairMoka{border-radius:100%}
-.thing.hublot{height:54%;aspect-ratio:auto}
-.thing.hublot:enabled:before,.thing.eclairMoka:enabled:before{content:'';position:absolute;inset:0;border-radius:100%;border:clamp(2px,.45cqw,6px) solid #fff9b8;box-shadow:0 0 0 .45cqw #ffb72c,0 0 2.2cqw 1cqw #fff289aa,inset 0 0 1cqw #fff17b;animation:regarder 1.15s ease infinite alternate}
-@keyframes regarder{to{scale:1.09;filter:brightness(1.3)}}
+
+/* Même repère pour les pixels du décor et les gestes. L'ancrage vertical
+   absorbe l'excédent du 16:9 en paysage, la caméra suit les visages en portrait. */
+.plateau.pontMoka:after{display:none}
+.cadrePont{
+ --largeur:max(100cqw,177.778cqh);
+ --hauteur:max(100cqh,56.25cqw);
+ position:absolute;width:var(--largeur);height:var(--hauteur);
+ left:clamp(100% - var(--largeur),50% - var(--largeur)*var(--centrePont),0px);
+ top:calc((100% - var(--hauteur))*var(--hauteurPont));
+ transition:left .6s ease-in-out,top .6s ease-in-out;
+}
+.cadrePont>.decor,.cadrePont>.jeu,.cadrePont>.decor .art{position:absolute;inset:0;width:100%;height:100%;mask-image:none;transform:none}
+.cadrePont .gestePont{min-width:48px;min-height:48px;border-radius:50%;aspect-ratio:auto}
+.thing.barreDuBateau{height:25%;border-radius:50% 50% 0 0/100% 100% 0 0}
+.thing.clocheDuPort{height:25%}
+.thing.hublot{height:52%}
+.thing.eclairMoka{height:26%}
+.gestePont:enabled>span{position:absolute;inset:0;border-radius:50%;border:clamp(2px,.55cqw,6px) dashed #fffadb;box-shadow:0 0 0 2px #c47418,0 0 12px 3px #ffd23da6,inset 0 0 7px #ffe46d;pointer-events:none}
+.barreDuBateau:enabled>span{bottom:-115%;rotate:var(--angle,0deg)}
+.virement .decor .art{animation:virer .65s both;transform-origin:50% 70%}
+@keyframes virer{0%,100%{rotate:0deg;scale:1}55%{scale:1.07;rotate:-2deg}}
 .approche .decor .art{transform-origin:86% 32%;animation:coupDoeil .61s cubic-bezier(.49,0,.7,.5) both}
 @keyframes coupDoeil{to{scale:3.1;filter:brightness(1.26)}}
 [data-scene="rive"] .decor .art{animation:arrivee 2.4s ease-out both}
 @keyframes arrivee{from{scale:1.09;translate:0 1.8%}to{scale:1;translate:0}}
-[data-scene="éclair"]{background:#053d48}
-[data-scene="éclair"]:before{background:radial-gradient(ellipse at 50% 60%,#088383,#082e44)}
-[data-scene="éclair"] .lecteur:before{display:none}
-[data-scene="éclair"] .plateau{border-color:#ffbc46;box-shadow:0 0 5cqw #fbbb5044}
-[data-scene="éclair"] .bande{border-bottom-color:#ffd771}
-.thing.eclairMoka{height:27%;aspect-ratio:auto}
-.eclairMoka span{position:absolute;inset:-20%;border-radius:50%;box-shadow:0 0 2cqw 2cqw #ffdb6755;opacity:0}
-.lumiere .eclairMoka:enabled span{animation:battement 1.65s both infinite ease-out}
-@keyframes battement{0%{scale:.5;opacity:0}30%{opacity:1}100%{scale:1.8;opacity:0}}
 .ouvreCarte .decor .art{transform-origin:51% 80%;animation:ouvrirTemps .52s ease-in both}
 @keyframes ouvrirTemps{to{scale:1.55;filter:brightness(1.45)}}
 
@@ -37,9 +39,8 @@
 .avecCarte .titrePlan{position:absolute;inset:0 0 auto;height:var(--bandeau);display:grid;place-items:center;padding:0 68px}
 .titrePlan h1{margin:0;color:#fff4d8;font:italic 700 clamp(22px,min(5.95cqw,5.6cqh),42px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.043em;text-shadow:0 3px #053941}
 .titrePlan .atelierLibre{position:absolute;right:14px;top:14px;width:clamp(48px,7cqw,64px);height:auto;aspect-ratio:1;border:3px solid #fff4d8;border-radius:50%;background:#ffefd0;box-shadow:0 3px #753e22}
-.titrePlan .atelierLibre:disabled{visibility:hidden}
 .atelierLibre svg{display:block;width:100%}
-.avecCarte .carteMatin{container-type:size;position:absolute;top:var(--bandeau);bottom:0;left:50%;translate:-50% 0;width:min(100% - 20px,140cqh);isolation:isolate;animation:ouvrir .35s ease-out}
+.avecCarte .carteMatin{container-type:size;position:absolute;top:var(--bandeau);bottom:0;left:50%;translate:-50% 0;width:min(100% - 20px,140cqh);isolation:isolate}
 .carteMatin:before{content:"";position:absolute;inset:0 0 -48px;border:clamp(4px,.9cqw,7px) solid #f1aa4f;border-radius:clamp(26px,6.6cqw,55px);background:#fff3d3;box-shadow:0 5px 16px #042c3638,inset 0 1px 3px #ba751822}
 .railsCarte{position:absolute;inset:0 4px;isolation:isolate}
 .railsCarte .reseau{display:block;width:100%;height:100%;position:absolute;inset:0}
@@ -55,36 +56,26 @@
 .railsCarte span.etape{pointer-events:none}
 .railsCarte .etape>svg,.railsCarte .etape>.ico{display:block;width:93%;border-radius:50%;pointer-events:none}
 .railsCarte .etape:is(.tour,.bonus)>svg{width:100%;border-radius:0}
-.railsCarte button.etape{min-width:48px;min-height:48px;width:min(25cqw,20.2cqh);border:clamp(4px,1.15cqw,7px) solid #e56828;box-shadow:0 2px #c7602945;overflow:visible}
+.railsCarte button.etape,.railsCarte .etape.eteinte{min-width:48px;min-height:48px;width:min(25cqw,20.2cqh);border:clamp(4px,1.15cqw,7px) solid #e56828;box-shadow:0 2px #c7602945;overflow:visible}
 .railsCarte button.arrivee:not(.fait){border-style:dashed;border-color:#337a72;box-shadow:none}
 .railsCarte button.arrivee>svg{width:80%}
 .railsCarte button.depart{width:min(14cqw,11.8cqh);border-width:2px}
 .railsCarte button.maman>.ico{width:100%;mix-blend-mode:normal}
-.railsCarte button.montre>svg{width:87%}
-.railsCarte button:disabled{cursor:default;transform:none!important;opacity:1}
+.railsCarte .montre>svg{width:87%}
+.railsCarte .etape.eteinte{border-style:dashed;border-color:#5f938a;box-shadow:none}
+.railsCarte .eteinte>svg{filter:saturate(.46);opacity:.69}
 .railsCarte button:focus-visible{outline:4px solid #116b70;outline-offset:3px}
 .railsCarte .etape .iciMoka,.eclairRetour{position:absolute;right:-15%;bottom:-15%;width:55%;aspect-ratio:1;border-radius:50%;box-shadow:0 2px 3px #90400b44;background-color:#fff6da}
 .railsCarte .etape .iciMoka{mix-blend-mode:normal;border:clamp(2px,.58cqw,4px) solid #e56828}
 .eclairRetour{border:2px solid #fff9db;pointer-events:auto}
 .eclairRetour:after{content:"";position:absolute;inset:-5px}
 .eclairRetour svg{width:100%;height:100%}
-.recap .eclairRetour{visibility:hidden}
-@media (prefers-reduced-motion:no-preference){
- .railsCarte.recap .fait{animation:passageCarte .55s var(--passage) ease-out}
- @keyframes passageCarte{25%{box-shadow:0 0 0 4px #ffda44,0 0 15px 7px #ffaf22}}
-}
 @media (prefers-reduced-motion:reduce){
  .railsCarte .luciole{display:none}
 }
-.souvenirs{position:absolute;inset:0;display:grid;place-items:center;isolation:isolate;border-radius:clamp(26px,6.6cqw,55px) clamp(26px,6.6cqw,55px) 0 0;background:radial-gradient(ellipse at 50% 50%,#157278,#052d3f);animation:ouvrir .2s ease-out both}
-.pellicule{position:relative;width:min(94cqw,148cqh);aspect-ratio:16/9;border:clamp(3px,.55cqw,8px) solid #ffe4a0;border-radius:3cqw;overflow:hidden;box-shadow:0 0 4cqw #ffbf5d77}
-.pellicule .decor .art{position:absolute;inset:0;width:100%;height:100%;transform:none;animation:ouvrir .26s ease-out}
-.tourneTemps{position:absolute;width:min(22cqw,25cqh);bottom:10%;left:5%;filter:drop-shadow(0 0 8px #ffc14c)}
-.tourneTemps svg{width:100%;animation:remonterHeure 1.7s ease-in-out}
-@keyframes remonterHeure{to{rotate:-2turn}}
 @container (max-height:380px){
  .avecCarte .carteMatin{width:min(100% - 20px,175cqh)}
- .railsCarte button.etape{width:min(20cqw,17cqh)}
+ .railsCarte button.etape,.railsCarte .etape.eteinte{width:min(20cqw,17cqh)}
  .railsCarte .nomFin{top:-10px}
  .railsCarte{inset:28px 4px 0}
 }

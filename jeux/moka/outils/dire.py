@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import onnxruntime as ort
@@ -66,8 +67,14 @@ def dire(texte, role, sortie, modeles):
               "aresample=24000,alimiter=limit=0.87:attack=4:release=65:level=false:latency=true")
     commande = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "f32le",
                 "-ar", str(sr), "-ac", "1", "-i", "pipe:0", "-af", filtre,
-                "-c:a", "libmp3lame", "-b:a", "80k", "-f", "mp3", "-y", str(sortie)]
-    subprocess.run(commande, input=donnees.tobytes(), check=True)
+                "-c:a", "libmp3lame", "-b:a", "80k", "-f", "mp3"]
+    # Garder la prise précédente jusqu’à la fin de l’encodage.
+    with TemporaryDirectory(dir=sortie.parent) as dossier:
+        prise = Path(dossier) / "prise.mp3"
+        subprocess.run([*commande, str(prise)], input=donnees.tobytes(), check=True)
+        if not prise.stat().st_size:
+            raise ValueError(f"Prise vide pour {texte}")
+        prise.replace(sortie)
 
 
 def main():
