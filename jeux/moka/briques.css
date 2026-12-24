@@ -1,0 +1,162 @@
+/* Le plateau utilise toute la place entre les bords de l'écran et la réplique. */
+.jour .rum:has(>.atelierMoka,.choixTour){padding:0;overflow:hidden}
+.atelierMoka,.choixTour{
+ position:absolute;inset:0;overflow:hidden;isolation:isolate;touch-action:none;container-type:size
+}
+.atelierMoka{
+ display:grid;grid-template-rows:minmax(0,1fr) clamp(118px,26.5cqh,196px);
+ background:#efa64b;--hauteurOutil:clamp(48px,7vmin,68px);
+ --outilsY:max(79px,calc(env(safe-area-inset-top) + 71px),11vmin)
+}
+.cielTour{
+ position:relative;min-height:0;overflow:hidden;
+ background:#5ecdf4 url(fenetre.webp) center center/100% 100% no-repeat
+}
+.socleBriques,.batie{
+ width:100%;height:100%;display:block;position:absolute;inset:0;touch-action:none;
+ transform:none!important;transition:none;cursor:crosshair
+}
+.socleBriques:focus-visible{outline-offset:-6px}
+.batie{filter:drop-shadow(0 3px 1.1px #54333055)}
+.reperePose{filter:drop-shadow(0 2px 1px #127d9d80)}
+.atelierMoka:not(:has(.guide8)) .socleBriques:not(:active) .reperePose{
+ animation:viseTour 1.45s ease-in-out infinite
+}
+@keyframes viseTour{50%{translate:0 -6px}}
+/* Le nuage marque le but. La réserve n'apparaît qu'après le petit déjeuner. */
+.nuageTour{
+ position:absolute;left:50%;translate:-50% 0;top:var(--outilsY);
+ width:clamp(83px,min(30cqw,22cqh),180px);aspect-ratio:1.75;
+ pointer-events:none;filter:drop-shadow(0 5px 0 #b9e6f4) drop-shadow(0 2px 2px #007b9e40);
+ border-radius:50%;background:
+  radial-gradient(ellipse 26% 50% at 43% 50%,white 98%,transparent),
+  radial-gradient(ellipse 25% 40% at 64% 57%,white 98%,transparent)
+}
+.nuageTour:before{
+ content:"";position:absolute;inset:34% 1% 0;border-radius:200px;background:#fff
+}
+.nuageTour span,.nuageTour span:before{
+ position:absolute;clip-path:polygon(50% 0,65% 32%,100% 37%,74% 63%,81% 99%,50% 82%,18% 99%,24% 63%,0 37%,35% 32%)
+}
+.nuageTour span{top:22%;left:32%;width:36%;aspect-ratio:1;background:#e08817}
+.nuageTour span:before{content:"";inset:12% 13%;background:linear-gradient(#ffeb82,#ffbb1b)}
+.outilTour{
+ position:absolute;top:var(--outilsY);width:var(--hauteurOutil);height:var(--hauteurOutil);
+ display:grid;place-items:center;touch-action:none;border-radius:50%;
+ border:3px solid #12686a;background:#fff7e2;color:#116568;
+ box-shadow:0 3px #08536057;transition:box-shadow .16s;-webkit-touch-callout:none
+}
+.outilTour svg{width:63%;height:63%;grid-area:1/1}
+.outilTour:disabled{opacity:.52}
+.recommencerTour,.retirerBloc{left:max(16px,env(safe-area-inset-left))}
+.recommencerTour:active{transform:none!important}
+.recommencerTour svg:first-child{scale:-1 1}
+.recommencerTour .appuiTour{
+ position:absolute;width:129%;height:129%;color:#e54515;rotate:-90deg;stroke-dasharray:100;stroke-dashoffset:100
+}
+.recommencerTour.enAppui .appuiTour{stroke-dashoffset:0;transition:stroke-dashoffset 950ms linear}
+.retirerBloc{top:calc(var(--outilsY) + var(--hauteurOutil) + 12px)}
+.reserveTour,.cheminsTour{right:max(16px,env(safe-area-inset-right))}
+.reserveTour{
+ position:absolute;top:var(--outilsY);width:clamp(74px,min(27cqw,22cqh),163px);
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(3px,.9cqw,6px);
+ padding:clamp(4px,1.3cqw,9px);background:#fff7e2;border:3px solid #12686a;
+ border-radius:clamp(13px,3.8cqw,24px);box-shadow:0 3px #08536057;pointer-events:none
+}
+.reserveTour svg{width:100%;display:block}
+.reserveTour svg>g{transition:opacity .2s}
+.reserveTour .vide>g{opacity:0}
+.cheminsTour{top:max(14px,env(safe-area-inset-top));background:#e54e1e;border-color:#fff5da;color:white}
+.jour[data-scene="atelier"] .bande{display:none}
+.tiroir{
+ position:relative;display:grid;align-items:stretch;grid-template-columns:repeat(3,minmax(0,1fr));gap:3%;
+ padding:clamp(10px,2.7cqh,21px) 4% clamp(44px,9.5cqh,76px);
+ border-top:clamp(2px,.5vw,7px) solid #a3541e;background:linear-gradient(#f7ad52,#eba14b);
+ box-shadow:inset 0 3px #ffe2a2;min-height:0
+}
+.pieceBac{
+ min-width:48px;min-height:48px;position:relative;touch-action:none;cursor:grab;
+ border-radius:clamp(14px,4cqw,26px);background:linear-gradient(#ffdf9f,#ffe8b6);
+ border:clamp(3px,.55cqw,5px) solid #b66c26;
+ box-shadow:inset 0 2px 2px #a3541e28;transform:none!important;transition:background .18s
+}
+.pieceBac>svg{position:absolute;inset:5% 7%;width:86%;height:90%;filter:drop-shadow(1px 3px 1.5px #68391345)}
+.pieceBac[aria-pressed=true]:enabled{
+ background:#fffbef;border-color:#126864;box-shadow:0 0 0 2px #126864
+}
+.pieceBac:active>svg{scale:.94}
+.repereRotation{
+ position:absolute;top:-9px;right:-8px;display:grid;place-items:center;pointer-events:none;
+ width:clamp(26px,min(8.5cqw,6.6cqh),46px);aspect-ratio:1;border-radius:50%;
+ border:3px solid #fff7e2;background:#126864;color:#fff7e2;box-shadow:0 2px 3px #77411952
+}
+.repereRotation svg{width:80%}
+.repereRotation.tourne svg{animation:tourneBrique .28s ease-out}
+@keyframes tourneBrique{from{rotate:-90deg}to{rotate:0deg}}
+.pauseBriques button{cursor:default}
+.emportee{
+ position:fixed;pointer-events:none;filter:drop-shadow(0 6px 6px #1534396b);
+ transform:translate(-50%,-99%) rotate(-4deg);z-index:60
+}
+.emportee svg{display:block;width:100%}
+@keyframes atterrir{0%{translate:0 -51px}58%{translate:0 3px}80%{translate:0 -4px}100%{translate:0}}
+.clicBrique{animation:atterrir .32s ease-out both}
+.fanion{transform-box:fill-box;transform-origin:bottom center;animation:leverFanion .62s cubic-bezier(.18,1.58,.54,1) both}
+@keyframes leverFanion{from{scale:0;rotate:-20deg}to{scale:1;rotate:0deg}}
+.mouetteVol{pointer-events:none;position:absolute;top:14%;width:14%;animation:oiseauDuPort 3.2s linear both}
+.mouetteVol svg{display:block;width:100%}
+.aile{transform-origin:65px 41px;animation:battre .42s ease-in-out infinite alternate}
+@keyframes oiseauDuPort{0%{left:-17%;top:17%}53%{top:8%}100%{left:102%;top:22%}}
+@keyframes battre{from{transform:rotate(11deg)}to{transform:rotate(-25deg) scaleY(-.74)}}
+
+/* L'image d'origine de la demande reste en haut, au-dessus des deux réponses. */
+.choixTour{
+ --hauteurCarte:clamp(136px,min(40cqw,29.3cqh),236px);
+ --basCarte:clamp(49px,11.3cqh,84px);
+ background:repeating-conic-gradient(from 25deg,#fbd9940b 0deg 12deg,transparent 12deg 24deg),
+ radial-gradient(ellipse at 50% 85%,#267d77,#0e4b54 87%)
+}
+.fondChoixTour{
+ position:absolute;inset:0 0 calc(var(--hauteurCarte) + var(--basCarte) - 36px);
+ container-type:size;overflow:hidden;
+ mask-image:linear-gradient(#000 calc(100% - 36px),transparent)
+}
+.cartesTour{
+ grid-template-rows:minmax(0,1fr);position:absolute;bottom:var(--basCarte);left:50%;translate:-50% 0;
+ width:min(92%,133cqh,790px);height:var(--hauteurCarte);
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%
+}
+.carteTour{
+ min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) max-content;place-items:center;gap:3%;min-width:0;
+ background:#fff7df;border:clamp(3px,.9cqw,6px) solid #efaf52;
+ border-radius:clamp(18px,6cqw,33px);box-shadow:0 5px #633f24,0 8px 8px #15353b55;
+ font-family:Nunito,"Trebuchet MS",sans-serif;font-weight:700;color:#153a43;
+ padding:clamp(6px,1.65cqh,14px) 0 clamp(8px,2.35cqh,18px);
+ text-align:left;letter-spacing:-.03em;line-height:1.05;font-size:clamp(22px,min(5.65cqw,4.2cqh),35px);
+ -webkit-text-stroke:.025em currentColor
+}
+.carteTour .objet,.carteTour svg{
+ min-height:0;height:100%;width:auto;max-width:100%;object-fit:contain;aspect-ratio:1
+}
+.carteTour svg{filter:drop-shadow(0 2px 1px #48241733)}
+.carteTour>span:last-child{padding:0 4px;text-wrap:balance}
+@container(max-width:350px){
+ .carteTour>span:last-child{padding:0 7%;min-height:2.1em}
+}
+@container(min-aspect-ratio:6/5){
+ .choixTour{--hauteurCarte:clamp(104px,28cqh,182px);--basCarte:clamp(26px,9cqh,64px)}
+ .cartesTour{width:min(90%,150cqh,730px)}
+}
+@container(max-height:400px){
+ .atelierMoka{grid-template-rows:minmax(0,1fr) 91px;--outilsY:67px}
+ .tiroir{padding:8px 13% 32px}
+ .nuageTour{top:67px;width:74px}
+}
+@media (prefers-reduced-motion:reduce){
+ .pieceBac,.clicBrique,.fanion,.reperePose,.pieceBac svg{animation:none!important;transition:none}
+ .mouetteVol{display:none}
+}
+/* Conserver l'animation du quai, où le bateau est déjà au large. */
+[data-scene="quai"] .thing.bateau.parti{animation-name:dejaParti}
+@keyframes dejaParti{from{left:77%;top:55%;scale:.62}to{left:112%;top:51%;scale:.42}}
+@media(prefers-reduced-motion:reduce){[data-scene="quai"] .thing.bateau.parti{left:88%;top:54%;scale:.47;animation:none}}

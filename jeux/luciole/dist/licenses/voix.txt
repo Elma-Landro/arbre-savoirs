@@ -1,0 +1,22 @@
+L’Arbre des Savoirs · Narration en français
+
+Les pistes MP3 sont distribuées sous licence Creative Commons Attribution 4.0
+International (CC BY 4.0). Conservez le crédit ci-dessous, le lien vers la
+licence et indiquez les modifications lors d'une redistribution.
+https://creativecommons.org/licenses/by/4.0/
+
+Textes du jeu et réalisation sonore © 2026 Les contributeurs de L’Arbre des Savoirs.
+Voix de synthèse locale générée avec Piper et la voix fr_FR-siwis-medium.
+Le débit, la hauteur, le niveau et l’encodage ont été ajustés.
+Modèle et fiche fournis par le projet Piper, Rhasspy / Michael Hansen.
+https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/siwis/medium
+
+Corpus cité par la fiche du modèle (CC BY 4.0)
+The SIWIS French Speech Synthesis Database, Junichi Yamagishi,
+Pierre-Edouard Honnet, Philip Garner et Alexandros Lazaridis.
+University of Edinburgh, 2017. https://doi.org/10.7488/ds/1705
+La fiche signale un affinage à partir de la voix hifi_tts_92,
+Cori Samuel, du corpus Hi-Fi TTS.
+
+Le jeu intègre les nouvelles phrases synthétisées. Il ne distribue aucun
+enregistrement du corpus, poids du modèle ou moteur de synthèse.

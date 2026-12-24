@@ -1,0 +1,12 @@
+<svg viewBox="0 0 420 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="l"><stop stop-color="#fff5aa" stop-opacity=".02"/><stop offset="1" stop-color="#ffce71" stop-opacity=".44"/></linearGradient>
+ <g id="maisons" fill="#0b444b"><path d="M0 54 14 42 27 52V42L42 31 58 45V62L70 50 83 63V77H0Z"/><path d="M8 57h4v5H8zm8 0h4v5h-4zm18-9h5v5h-5zm9 0h5v5h-5zm-9 10h5v5h-5zm33 5h4v5h-4z" fill="#f2bc68"/></g>
+</defs>
+<path d="M0 49Q32 21 117 62Q138 53 212 59L299 61Q381 28 420 47V80H0Z" fill="#13535a"/>
+<path d="M349 22 220 0 168 39 349 27Z" fill="url(#l)"/>
+<g fill="#093e48"><path d="M338 59 345 29H342V24H359V29H356L361 63ZM340 20 350 10 361 20Z"/><path d="M344 20H357V26H344Z" fill="#ffdb83"/><path d="M344 34h13l1 7h-16Z" fill="#d57145"/><path d="M281 47 290 23 299 47H294L302 58H277L287 47ZM312 40 321 14 330 40H325L333 53H320L307 54 317 40ZM94 48 104 22 114 48H109L118 66H89L99 48Z"/></g>
+<use href="#maisons"/><use href="#maisons" x="371" y="2"/>
+<path d="M0 66Q32 60 64 66T128 66T192 66T256 66T320 66T384 66L420 67V80H0Z" fill="#0a3b46"/>
+<g stroke="#efcc83" stroke-width="2" opacity=".8" fill="none" stroke-linecap="round"><path d="M151 31q6-3 10 3 2-6 10-6M194 15q5-2 8 3 3-5 8-4"/><path stroke="#67c1b6" d="M119 67h16m6 0h8m-27 6h4m52-1h17m50-3h9m8 0h16m-7 6h10"/></g>
+</svg>

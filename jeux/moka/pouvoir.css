@@ -1,0 +1,81 @@
+/* Le rêve de la barre, dès le réveil. */
+[data-scene="rêve"] .decor .art:last-child{animation:ouvrir .5s both}
+[data-scene="réveil"] .decor .art:last-child{animation:ouvrir .5s both}
+[data-scene="quai"] .thing.bateau:after{content:'';position:absolute;bottom:10%;left:0;width:99%;height:5%;border-radius:50%;background:#c9ffff8a;box-shadow:-1cqw 0 1cqw #faffea80,0 .6cqh .4cqh #0c7487a1;z-index:-1}
+[data-scene="quai"] .bateau.parti:after{width:128%;left:-30%}
+[data-scene="quai"] .thing.bateau{filter:drop-shadow(0 3px 1px #0e647895)}
+
+/* Même repère pour les pixels du décor et les gestes. L'ancrage vertical
+   absorbe l'excédent du 16:9 en paysage, la caméra suit les visages en portrait. */
+.plateau.pontMoka:after{display:none}
+.cadrePont{
+ --largeur:max(100cqw,177.778cqh);
+ --hauteur:max(100cqh,56.25cqw);
+ position:absolute;width:var(--largeur);height:var(--hauteur);
+ left:clamp(100% - var(--largeur),50% - var(--largeur)*var(--centrePont),0px);
+ top:calc((100% - var(--hauteur))*var(--hauteurPont));
+ transition:left .6s ease-in-out,top .6s ease-in-out;
+}
+.cadrePont>.decor,.cadrePont>.jeu,.cadrePont>.decor .art{position:absolute;inset:0;width:100%;height:100%;mask-image:none;transform:none}
+.cadrePont .gestePont{min-width:48px;min-height:48px;border-radius:50%;aspect-ratio:auto}
+.thing.barreDuBateau{height:25%;border-radius:50% 50% 0 0/100% 100% 0 0}
+.thing.clocheDuPort{height:25%}
+.thing.hublot{height:52%}
+.thing.eclairMoka{height:26%}
+.gestePont:enabled>span{position:absolute;inset:0;border-radius:50%;border:clamp(2px,.55cqw,6px) dashed #fffadb;box-shadow:0 0 0 2px #c47418,0 0 12px 3px #ffd23da6,inset 0 0 7px #ffe46d;pointer-events:none}
+.barreDuBateau:enabled>span{bottom:-115%;rotate:var(--angle,0deg)}
+.virement .decor .art{animation:virer .65s both;transform-origin:50% 70%}
+@keyframes virer{0%,100%{rotate:0deg;scale:1}55%{scale:1.07;rotate:-2deg}}
+.approche .decor .art{transform-origin:86% 32%;animation:coupDoeil .61s cubic-bezier(.49,0,.7,.5) both}
+@keyframes coupDoeil{to{scale:3.1;filter:brightness(1.26)}}
+[data-scene="rive"] .decor .art{animation:arrivee 2.4s ease-out both}
+@keyframes arrivee{from{scale:1.09;translate:0 1.8%}to{scale:1;translate:0}}
+.ouvreCarte .decor .art{transform-origin:51% 80%;animation:ouvrirTemps .52s ease-in both}
+@keyframes ouvrirTemps{to{scale:1.55;filter:brightness(1.45)}}
+
+/* Les chemins du matin : le cadrage reste vertical, même sur tablette paysage. */
+.avecCarte .bande{display:none!important}
+.avecCarte .rum{--bandeau:clamp(74px,13cqh,98px);container-type:size;background:linear-gradient(160deg,#126268,#0a474e)}
+.avecCarte .titrePlan{position:absolute;inset:0 0 auto;height:var(--bandeau);display:grid;place-items:center;padding:0 68px}
+.titrePlan h1{margin:0;color:#fff4d8;font:italic 700 clamp(22px,min(5.95cqw,5.6cqh),42px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.043em;text-shadow:0 3px #053941}
+.titrePlan .atelierLibre{position:absolute;right:14px;top:14px;width:clamp(48px,7cqw,64px);height:auto;aspect-ratio:1;border:3px solid #fff4d8;border-radius:50%;background:#ffefd0;box-shadow:0 3px #753e22}
+.atelierLibre svg{display:block;width:100%}
+.avecCarte .carteMatin{container-type:size;position:absolute;top:var(--bandeau);bottom:0;left:50%;translate:-50% 0;width:min(100% - 20px,140cqh);isolation:isolate}
+.carteMatin:before{content:"";position:absolute;inset:0 0 -48px;border:clamp(4px,.9cqw,7px) solid #f1aa4f;border-radius:clamp(26px,6.6cqw,55px);background:#fff3d3;box-shadow:0 5px 16px #042c3638,inset 0 1px 3px #ba751822}
+.railsCarte{position:absolute;inset:0 4px;isolation:isolate}
+.railsCarte .reseau{display:block;width:100%;height:100%;position:absolute;inset:0}
+.railsCarte .piste{stroke:#5f938a;stroke-width:14}
+.railsCarte .traverses{stroke:#fff4d5;stroke-width:3;stroke-dasharray:3 12}
+.railsCarte .piste:is(.parcouru,.essai){stroke:#e56624;stroke-width:16}
+.railsCarte .traverses:is(.parcouru,.essai){stroke-width:3.5;stroke-dasharray:6 11}
+.railsCarte .luciole{fill:#fffcd8;stroke:#ffce32;stroke-width:4;filter:drop-shadow(0 0 5px #ffb31e)}
+.railsCarte .nomFin{position:absolute;top:4.7%;translate:-50% -50%;font-size:clamp(22px,min(5.2cqw,4.7cqh),38px);letter-spacing:-.04em;-webkit-text-stroke:.025em;white-space:nowrap}
+.railsCarte .etape{position:absolute;translate:-50% -50%;display:grid;place-items:center;aspect-ratio:1;width:min(9.3cqw,7.65cqh);height:auto;padding:0;line-height:0;border-radius:50%;background:#fff6dd;border:clamp(1px,.38cqw,3px) solid #ccac71;box-shadow:0 1px 1px #97501b49}
+.railsCarte .etape.bonus{background:#d9f6e1;border-color:#408f7e}
+.railsCarte .etape.fait{border-color:#e56828}
+.railsCarte span.etape{pointer-events:none}
+.railsCarte .etape>svg,.railsCarte .etape>.ico{display:block;width:93%;border-radius:50%;pointer-events:none}
+.railsCarte .etape:is(.tour,.bonus)>svg{width:100%;border-radius:0}
+.railsCarte button.etape,.railsCarte .etape.eteinte{min-width:48px;min-height:48px;width:min(25cqw,20.2cqh);border:clamp(4px,1.15cqw,7px) solid #e56828;box-shadow:0 2px #c7602945;overflow:visible}
+.railsCarte button.arrivee:not(.fait){border-style:dashed;border-color:#337a72;box-shadow:none}
+.railsCarte button.arrivee>svg{width:80%}
+.railsCarte button.depart{width:min(14cqw,11.8cqh);border-width:2px}
+.railsCarte button.maman>.ico{width:100%;mix-blend-mode:normal}
+.railsCarte .montre>svg{width:87%}
+.railsCarte .etape.eteinte{border-style:dashed;border-color:#5f938a;box-shadow:none}
+.railsCarte .eteinte>svg{filter:saturate(.46);opacity:.69}
+.railsCarte button:focus-visible{outline:4px solid #116b70;outline-offset:3px}
+.railsCarte .etape .iciMoka,.eclairRetour{position:absolute;right:-15%;bottom:-15%;width:55%;aspect-ratio:1;border-radius:50%;box-shadow:0 2px 3px #90400b44;background-color:#fff6da}
+.railsCarte .etape .iciMoka{mix-blend-mode:normal;border:clamp(2px,.58cqw,4px) solid #e56828}
+.eclairRetour{border:2px solid #fff9db;pointer-events:auto}
+.eclairRetour:after{content:"";position:absolute;inset:-5px}
+.eclairRetour svg{width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){
+ .railsCarte .luciole{display:none}
+}
+@container (max-height:380px){
+ .avecCarte .carteMatin{width:min(100% - 20px,175cqh)}
+ .railsCarte button.etape,.railsCarte .etape.eteinte{width:min(20cqw,17cqh)}
+ .railsCarte .nomFin{top:-10px}
+ .railsCarte{inset:28px 4px 0}
+}

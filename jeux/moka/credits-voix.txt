@@ -1,0 +1,20 @@
+Moka et la famille Tonnerre — Crédits des voix françaises
+
+Le jeu lit des dialogues originaux, produits à l’avance par synthèse vocale avec Piper. Les voix ont été adaptées aux personnages par réglage du débit, de la hauteur et du niveau sonore. Les fichiers de jeu sont encodés en MP3.
+
+Narration et Moka
+Modèle fr_FR-siwis-medium, Rhasspy / Piper
+https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/siwis/medium/MODEL_CARD
+Corpus The SIWIS French Speech Synthesis Database, 2016, Junichi Yamagishi, Pierre-Edouard Honnet, Philip Garner et Alexandros Lazaridis, University of Edinburgh, 2017.
+https://doi.org/10.7488/ds/1705
+Licence du corpus indiquée par la fiche du modèle, CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/deed.fr
+
+Papa Tonnerre et Maman Rafale
+Modèle fr_FR-upmc-medium, Rhasspy / Piper
+https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/upmc/medium/MODEL_CARD
+Corpus UPMC Pierre Voice Data et UPMC Jessica Voice Data, Pierre Chauvin et Jessica Durand, ISIR, Université Pierre et Marie Curie, 2013, diffusés par MaryTTS.
+https://github.com/marytts/upmc-pierre-data
+https://github.com/marytts/upmc-jessica-data
+Licence des corpus, CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/deed.fr

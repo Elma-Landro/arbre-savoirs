@@ -371,3 +371,50 @@ carte forgeron après completion du fondeur.
 - `data-testid="scene-done"` sur ResultReveal (tests E2E).
 - `useProgress` rétrocompatible (ancien state sans `inventory` → `{}` par défaut).
 - `markCompleted(recipeId)` sans 2e arg fonctionne encore (resultIds=[]).
+
+---
+
+## 23 décembre 2026 · Les métiers, la vallée de Luciole et Moka
+
+Le dépôt accueille deux jeux autonomes sous [`jeux/`](jeux/). La vallée de Luciole (édition 3) fait découvrir les métiers et les transformations. Dans Moka et la famille Tonnerre (édition 7), l’enfant peut rejouer une scène pour voir les conséquences de ses choix. Le guide relie les savoirs, les savoir-faire et les savoir-être à partir d’un même petit déjeuner.
+
+### Périmètre
+
+- Le prototype des métiers garde ses répertoires, son graphe de connaissances et son démarrage actuel. Le lien public de Moka reste inchangé.
+- Chaque jeu a son propre commit d’import. Luciole comprend les pages assemblées, la version autonome, les enregistrements à la demande, les fiches papier et les outils d’extraction. Ses modules avant compilation ne figurent pas dans la distribution disponible. Moka comprend son code, ses illustrations, les voix, les outils de reprise et les tests du matin.
+- Les notices de chaque jeu restent avec leurs ressources. Les parties personnelles et la configuration de l’hébergement ne font pas partie de cette importation.
+
+### Contrôles de l’import
+
+Dans une copie Git propre, `python3 jeux/verifier.py` a validé les 695 fichiers de la distribution de Luciole après extraction et réassemblage, ses 678 voix web, ses trois exemples, ses 681 pistes embarquées et la présence du PDF. Pour Moka, les 228 répliques ont pu être extraites puis réintégrées à l’identique. Les tests ont couvert 46 rendus de la carte et 2 772 poses et retraits de briques. La vérification de syntaxe des 14 scripts JavaScript a réussi.
+
+Une vérification séparée a contrôlé les liens relatifs des six guides de jeu et de lancement. Les tests du prototype FastAPI et React restent distincts et n’ont pas été relancés pour cet import.
+
+## 24 décembre 2026 · Moka 8
+
+Les trois aventures partagent un panneau de hauteur fixe. Le portrait et la flèche accompagnent la parole. La main indique quand agir. Le menu garde les fins découvertes dans le navigateur. Les portraits utilisent les illustrations existantes, y compris les expressions de Papa et de Moka pendant la dispute.
+
+Sur la tour du matin, les deux choix s’affichent après l’interruption. Le temps avance en fonction des briques posées. Sur la carte verticale, chaque éclair reprend la scène et la construction correspondantes en un geste.
+
+### Contrôles de la version 8
+
+- Dans Chrome, contrôle à 390 × 690 et 768 × 1 024, puis vérification du menu, de la carte, de l’atelier et du choix en 1 024 × 768. La première version des cartes dépassait sur le panneau. Le réglage des lignes de la grille a corrigé ce défaut. Les panneaux des scènes mesurent 173 et 256 pixels arrondis dans les deux formats portrait.
+- Essais du réveil, de la réécoute, des quatre premières briques, de l’appui bref et de l’appui long. Vérification du retard, de l’habillage, des gants, du lait renversé et du nettoyage. Essais de la barre, de la cloche, du hublot et du chemin à pied. Retour à la demande de Maman avec la tour conservée.
+- Les fichiers d’illustration et de voix sont identiques à ceux de la version 7. Le vérificateur de jeux a validé les 228 répliques, la syntaxe des 17 scripts, les 46 rendus de carte, neuf écoutes, trois retours et 2 772 poses et retraits. Les six guides contiennent 54 liens internes vérifiés.
+
+## 24 décembre 2026 à 03 h 53, heure de Paris — Moka 9
+
+Sur les trois aventures, le cadrage suit le personnage qui parle en 0,6 seconde. La flèche permet de raccourcir la lecture. Une seconde après la voix, le récit avance automatiquement. Une action reste à l’écran aussi longtemps que nécessaire. Les 18 prises nouvelles ou remplacées utilisent les voix et réglages d’origine. Les illustrations n’ont pas changé.
+
+Le bateau se rapproche du quai à chaque pose et repart si la famille est en retard. Le bac regroupe les vêtements, la rotation se fait sur la brique et le bol contient son repère. La barre et la cloche sont celles du dessin. Les éclairs de la carte permettent de revenir aux seuls choix vécus dès son ouverture.
+
+### Contrôles de la version 9
+
+- **PASS** — Dans Chrome, parcours complets des trois matins aux formats 390 × 690 et 768 × 1 024. La tour compte 10, 8 ou 6 briques. La première touche sur l’éclair pendant l’explication restaure le choix et la construction correspondante.
+- **PASS** — Six parcours sur les deux autres aventures, avec les deux rôles de parent, la plume, le rangement, la gare et le phare. Essai du glisser de plume. Mesure sur la première piste après activation du son, 1 006 ms de la fin de la voix au changement de plan. La réécoute annule le décompte, le panneau jaune attend.
+- **Correction vérifiée** — Le fondu de la carte retardait l’apparition des éclairs. Suppression du fondu sur la carte seule. Après le nettoyage, le gros plan reprenait encore la table tachée. Il montre désormais la table propre avant le retour de la cuillère.
+- **PASS** — Extraction et réintégration à l’identique des 235 répliques, 2 772 poses et retraits, 46 rendus de carte, 40 retours immédiats, 24 déplacements du bateau, syntaxe JavaScript et 56 liens internes. Tests reproductibles dans `jeux/verifier.py`.
+
+### Remarques de la revue GitHub
+
+Les essais avec une voix de secours bloquée ou un MP3 interrompu vérifient que le dialogue reprend une seule fois. La commande du test de carte désigne le fichier distribué. Un échec injecté pendant l’encodage préserve la prise existante. Les essais en lecture seule et en échec de remplacement préservent les deux tables de voix. Dans un dépôt temporaire reprenant les exclusions du projet, les pages et les pistes de Luciole sont prises en compte sans lever les exclusions des secrets et des MP3 hors des dossiers prévus.
